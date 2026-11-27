@@ -98,7 +98,11 @@ bold "4/5  Deploying"
 sleep 5
 RUN_ID="$("$GH" run list -R "$REPO" -w deploy.yml -L 1 --json databaseId -q '.[0].databaseId')"
 if "$GH" run watch "$RUN_ID" -R "$REPO" --exit-status; then
-  ok "Deployed: https://$PROJECT_NAME.pages.dev"
+  # The real address may differ from the project name (e.g. nhcc-3dw.pages.dev)
+  # when the plain name is already taken by someone else.
+  PAGES_HOST="$(cf GET "/accounts/$CF_ACCOUNT_ID/pages/projects/$PROJECT_NAME" | jq -r '.result.subdomain // empty')"
+  [[ -n "$PAGES_HOST" ]] || die "Couldn't look up the Pages address for $PROJECT_NAME"
+  ok "Deployed: https://$PAGES_HOST"
 else
   die "Deploy failed. Logs: $("$GH" run view "$RUN_ID" -R "$REPO" --json url -q .url)"
 fi
@@ -131,12 +135,12 @@ fi
 EXISTING="$(cf GET "/zones/$ZONE_ID/dns_records?name=$DOMAIN" | jq -r '.result | length')"
 if [[ "$EXISTING" != "0" ]]; then
   warn "$DOMAIN already has DNS records; left them alone."
-  warn "If the site doesn't load, check DNS for $DOMAIN points to $PROJECT_NAME.pages.dev."
+  warn "If the site doesn't load, check DNS for $DOMAIN points to $PAGES_HOST."
 else
   RES="$(cf POST "/zones/$ZONE_ID/dns_records" \
-    "{\"type\":\"CNAME\",\"name\":\"$DOMAIN\",\"content\":\"$PROJECT_NAME.pages.dev\",\"proxied\":true}")"
+    "{\"type\":\"CNAME\",\"name\":\"$DOMAIN\",\"content\":\"$PAGES_HOST\",\"proxied\":true}")"
   if [[ "$(jq -r .success <<<"$RES")" == "true" ]]; then
-    ok "DNS: $DOMAIN -> $PROJECT_NAME.pages.dev"
+    ok "DNS: $DOMAIN -> $PAGES_HOST"
   else
     warn "DNS said: $(jq -r '.errors[0].message // "unknown error"' <<<"$RES")"
   fi
