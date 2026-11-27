@@ -1,8 +1,9 @@
 # nhcc
 
 Website for 休斯顿北区华人教会 · New Hope Christian Church Woodlands, served at nhccw.com.
-Built with [Astro](https://astro.build) as a static site: Chinese pages under `/zh/`, English under `/en/`,
-and a language chooser at `/`.
+Built with [Astro](https://astro.build) as a static site: Chinese pages under `/zh/`, English under `/en/`.
+`/` is the homepage itself: English by default, Chinese when the visitor chose 中文 before or their
+device's main language is Chinese.
 
 Every push to `main` builds the site and deploys `dist/` to Cloudflare Pages
 via `.github/workflows/deploy.yml`.

@@ -29,7 +29,7 @@ const zh = lang === 'zh';
           : 'Weekly announcements are in the bulletin. Download the church app to see the latest events and sign up.'}
       </p>
       <div class="btn-row">
-        <a class="btn btn-red" href={church.links.bulletin[lang]} target="_blank" rel="noopener">{t(lang, ui.readBulletin)}</a>
+        <a class="btn btn-red" href={church.links.bulletin[lang]} data-bulletin target="_blank" rel="noopener">{t(lang, ui.readBulletin)}</a>
         <a class="btn btn-green" href={church.links.touchpoint} target="_blank" rel="noopener">{t(lang, ui.touchpoint)}</a>
       </div>
     </div>

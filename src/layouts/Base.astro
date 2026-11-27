@@ -30,6 +30,8 @@ const alt = new URL(href(other(lang), path), Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang === 'zh' ? 'zh-Hans' : 'en'} href={canonical} />
     <link rel="alternate" hreflang={other(lang) === 'zh' ? 'zh-Hans' : 'en'} href={alt} />
+    {path === '' && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+    <slot name="head" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/logo-mark.png" />
     <meta property="og:type" content="website" />
