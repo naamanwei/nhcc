@@ -25,9 +25,7 @@ via `.github/workflows/deploy.yml`.
 - **Bulletins** link to two PDFs that the office replaces every weekend at the same address
   (`links.bulletin` in `src/data/church.ts`). Upload the new PDF over the old one (same file name)
   and the site is current. If the bulletin moves somewhere else, change those two URLs.
-- **Weekly check:** `.github/workflows/freshness.yml` runs every Monday morning and fails (GitHub
-  emails you) if either bulletin or the newest YouTube video is more than 8 days old. Run it by hand
-  with `node scripts/check-freshness.mjs`.
+  Bulletin links get today's date added in the browser, so nobody is shown a cached copy from last week.
 
 ## Local preview
 
