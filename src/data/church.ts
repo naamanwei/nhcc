@@ -58,7 +58,13 @@ export const church = {
     youtubeUploadsEmbed: 'https://www.youtube.com/embed/videoseries?list=UUVi7lxxoZ1LbmjHlSd5gMnA',
     give: 'https://nhcclife.tpsdb.com/Give/standard',
     touchpoint: 'https://nhcclife.tpsdb.com',
-    bulletin: 'https://nhcclife.sharepoint.com/:b:/s/officeteam/IQDsLinLt6F-SaMK0j1QyCJZAaB8t5e1vywGuVbi1QyGwds?e=elfDdO',
+    // Weekly bulletins. The office replaces these two PDFs every weekend at the same address,
+    // so the links never change. scripts/check-freshness.mjs warns if either goes stale.
+    bulletin: {
+      zh: 'https://nhcclife.org/english/wp-content/uploads/NHCC_%E4%B8%AD%E6%96%87%E5%91%A8%E6%8A%A5.pdf',
+      en: 'https://nhcclife.org/english/wp-content/uploads/English-bulletin.pdf',
+    } as L,
+    youtubeFeed: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCVi7lxxoZ1LbmjHlSd5gMnA',
     appStore: 'https://apps.apple.com/app/id1592259685',
     googlePlay: 'https://play.google.com/store/apps/details?id=org.nhcclife.mobile',
     motherChurch: 'https://whcchome.org',

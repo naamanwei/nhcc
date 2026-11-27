@@ -17,6 +17,17 @@ via `.github/workflows/deploy.yml`.
 - **Photos:** `public/images/`.
 - **Pages:** `src/pages/[lang]/`. Each file builds both the Chinese and English version.
 
+## Keeping the sermon and bulletin current
+
+- **Sermons** need no site changes: the player embeds the YouTube channel's uploads playlist, so it
+  always opens on the newest video.
+- **Bulletins** link to two PDFs that the office replaces every weekend at the same address
+  (`links.bulletin` in `src/data/church.ts`). Upload the new PDF over the old one (same file name)
+  and the site is current. If the bulletin moves somewhere else, change those two URLs.
+- **Weekly check:** `.github/workflows/freshness.yml` runs every Monday morning and fails (GitHub
+  emails you) if either bulletin or the newest YouTube video is more than 8 days old. Run it by hand
+  with `node scripts/check-freshness.mjs`.
+
 ## Local preview
 
 Needs Node.js 22.

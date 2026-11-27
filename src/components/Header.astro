@@ -52,7 +52,7 @@ const isActive = (p?: string) => p && (path === p || path.startsWith(`${p}/`));
 
     <div class="actions">
       <a class="btn btn-sm" href={href(lang, 'give')}>{t(lang, ui.give)}</a>
-      <a class="btn btn-sm btn-red" href={church.links.bulletin} target="_blank" rel="noopener">{t(lang, ui.bulletin)}</a>
+      <a class="btn btn-sm btn-red" href={church.links.bulletin[lang]} target="_blank" rel="noopener">{t(lang, ui.bulletin)}</a>
       <a class="lang-link" href={href(other(lang), path)} hreflang={other(lang)} lang={other(lang)} data-set-lang={other(lang)}>
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 9h-3.02a15.7 15.7 0 0 0-1.38-6.02A8.03 8.03 0 0 1 18.93 11ZM12 4.04c.9 1.3 1.73 3.5 1.9 6.96h-3.8c.17-3.46 1-5.66 1.9-6.96ZM9.47 4.98A15.7 15.7 0 0 0 8.09 11H5.07a8.03 8.03 0 0 1 4.4-6.02ZM5.07 13h3.02c.12 2.3.6 4.39 1.38 6.02A8.03 8.03 0 0 1 5.07 13ZM12 19.96c-.9-1.3-1.73-3.5-1.9-6.96h3.8c-.17 3.46-1 5.66-1.9 6.96Zm2.53-.94A15.7 15.7 0 0 0 15.91 13h3.02a8.03 8.03 0 0 1-4.4 6.02Z"/></svg>
         {t(lang, ui.language)}
@@ -89,7 +89,7 @@ const isActive = (p?: string) => p && (path === p || path.startsWith(`${p}/`));
       </ul>
       <div class="drawer-actions">
         <a class="btn" href={href(lang, 'give')}>{t(lang, ui.give)}</a>
-        <a class="btn btn-red" href={church.links.bulletin} target="_blank" rel="noopener">{t(lang, ui.bulletin)}</a>
+        <a class="btn btn-red" href={church.links.bulletin[lang]} target="_blank" rel="noopener">{t(lang, ui.bulletin)}</a>
         <a class="btn btn-outline-dark" href={href(other(lang), path)} lang={other(lang)} data-set-lang={other(lang)}>{t(lang, ui.language)}</a>
       </div>
     </div>
@@ -144,13 +144,13 @@ const isActive = (p?: string) => p && (path === p || path.startsWith(`${p}/`));
   :global(html[lang='zh']) .w2 { font-size: 0.72rem; }
 
   .menu { margin-inline: auto; }
-  .menu > ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .menu > ul { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
   .top { position: relative; }
   .top-link {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 10px 14px;
     background: none; border: 0; cursor: pointer;
-    font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; line-height: 1.2;
     text-transform: uppercase; letter-spacing: 0.05em;
     color: var(--primary); text-decoration: none;
     border-radius: 8px;
