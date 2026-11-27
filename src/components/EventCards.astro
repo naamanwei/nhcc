@@ -1,0 +1,82 @@
+---
+// Dated events first (soonest first; past ones hide themselves in the browser), then the weekly rhythm.
+import { events, weekly } from '../data/church';
+import { ui, t, href, type Lang } from '../i18n';
+
+interface Props { lang: Lang; limit?: number; showWeekly?: boolean }
+const { lang, limit, showWeekly = true } = Astro.props;
+
+const fmt = (iso: string) => {
+  const d = new Date(`${iso}T12:00:00`);
+  return {
+    month: lang === 'zh' ? `${d.getMonth() + 1}月` : d.toLocaleString('en-US', { month: 'short' }),
+    day: String(d.getDate()),
+  };
+};
+const dated = [...events].sort((a, b) => a.date.localeCompare(b.date));
+const cards = [
+  ...dated.map((e) => ({ kind: 'dated' as const, e })),
+  ...(showWeekly ? weekly.map((w) => ({ kind: 'weekly' as const, w })) : []),
+];
+const shown = limit ? cards.slice(0, limit + dated.length) : cards;
+---
+
+<div class="grid grid-3 events" data-events data-limit={limit ?? ''}>
+  {shown.map((c) =>
+    c.kind === 'dated' ? (
+      <article class="ev" data-end={c.e.endDate ?? c.e.date}>
+        <div class="ev-img" style={`--img:url('${c.e.image ?? '/images/worship.jpg'}')`}>
+          <span class="chip"><b>{fmt(c.e.date).day}</b>{fmt(c.e.date).month}</span>
+        </div>
+        <div class="ev-body">
+          <h3>{t(lang, c.e.title)}</h3>
+          {c.e.time && <p class="ev-time">{t(lang, c.e.time)}</p>}
+          {c.e.body && <p>{t(lang, c.e.body)}</p>}
+          {c.e.link && <a class="btn btn-sm btn-outline-dark" href={c.e.link}>{t(lang, ui.learnMore)}</a>}
+        </div>
+      </article>
+    ) : (
+      <article class="ev">
+        <div class="ev-img" style={`--img:url('${c.w.image}')`}>
+          <span class="chip weekly"><b>{t(lang, c.w.day)}</b>{t(lang, ui.weekly)}</span>
+        </div>
+        <div class="ev-body">
+          <h3>{t(lang, c.w.title)}</h3>
+          <p class="ev-time">{t(lang, c.w.day)} · {t(lang, c.w.time)}</p>
+          <a class="btn btn-sm btn-outline-dark" href={href(lang, c.w.href)}>{t(lang, ui.learnMore)}</a>
+        </div>
+      </article>
+    ),
+  )}
+</div>
+
+<script>
+  // Hide dated events that have ended, then keep the grid at its intended length.
+  const today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('[data-events]').forEach((grid) => {
+    grid.querySelectorAll<HTMLElement>('[data-end]').forEach((el) => {
+      if ((el.dataset.end || '') < today) el.remove();
+    });
+    const limit = Number(grid.dataset.limit);
+    if (limit) [...grid.children].slice(limit).forEach((el) => el.remove());
+  });
+</script>
+
+<style>
+  .events { margin-top: 36px; }
+  .ev { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: 0 2px 4px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.08); display: flex; flex-direction: column; }
+  .ev-img { position: relative; aspect-ratio: 16 / 10; background: var(--img) center / cover no-repeat, var(--sand); }
+  .chip {
+    position: absolute; top: 14px; left: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 64px; padding: 8px 10px; border-radius: 12px;
+    background: var(--white); color: var(--orange-ink);
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; line-height: 1;
+  }
+  .chip b { font-size: 1.9rem; color: var(--primary); margin-bottom: 2px; }
+  .chip.weekly b { font-size: 1.25rem; }
+  .ev-body { padding: 22px 24px 26px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+  .ev-body h3 { font-size: 1.4rem; }
+  .ev-time { font-weight: 600; color: var(--orange-ink); margin-bottom: 0.6em; }
+  .ev-body .btn { margin-top: auto; }
+</style>

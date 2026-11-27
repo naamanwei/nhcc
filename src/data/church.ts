@@ -1,0 +1,479 @@
+// Single source of truth for every church fact on the site.
+// Change a fact here and every page that shows it updates.
+// Bilingual values are { zh, en }.
+
+export type L = { zh: string; en: string };
+
+export const church = {
+  name: { zh: '休斯顿北区华人教会', en: 'New Hope Christian Church' } as L,
+  fullName: { zh: '休斯顿北区华人教会', en: 'New Hope Christian Church Woodlands' } as L,
+  shortName: 'NHCC',
+  founded: { zh: '2012年4月8日', en: 'April 8, 2012' } as L,
+  tagline: {
+    zh: '主里扎根，爱里兴旺',
+    en: 'Rooted in Christ, Thriving in Love',
+  } as L,
+  welcome: {
+    zh: '休斯顿北区华人教会成立于2012年4月8日，宗旨是爱神、爱人，服事 The Woodlands 及休斯顿北区的华人群体。我们的成员来自 The Woodlands、Spring、Huntsville、Tomball 等地的家庭与个人。不论您是基督徒还是慕道朋友，我们都诚挚地欢迎您和我们一起来敬拜真神。',
+    en: 'New Hope Christian Church Woodlands was founded on April 8, 2012 to love God, love people, and serve the Chinese community of The Woodlands and North Houston. Our families come from The Woodlands, Spring, Huntsville, Tomball and beyond. Whether you follow Jesus or are just curious, you are warmly welcome to worship with us.',
+  } as L,
+
+  mission: {
+    zh: '分享生命更新的恩典，传扬基督再来的盼望',
+    en: 'To proclaim hope and share grace for life transformation in Christ.',
+  } as L,
+  vision: {
+    title: { zh: '2026–2030 异象', en: '2026–2030 Vision' } as L,
+    text: { zh: '主里扎根，爱里兴旺', en: 'Rooted in Christ, Thriving in Love' } as L,
+    verse: { zh: '以弗所书 3:17', en: 'Ephesians 3:17' } as L,
+    goals: [
+      { zh: '建立属灵生命', en: 'Build up spiritual life' },
+      { zh: '效法基督的爱', en: 'Imitate the love of Christ' },
+      { zh: '扩展神的国度', en: "Expand God's kingdom" },
+    ] as L[],
+  },
+  heritage: {
+    title: { zh: '承先启后', en: 'Passing the Torch' } as L,
+    text: {
+      zh: '教会「承先启后」的异象，是要建立新一代愿意「分享生命更新的恩典，传扬基督再来的盼望」的人，栽培新一代属灵领袖，建立一个强大的宣教基地及外展中心。',
+      en: 'As the beloved people of Christ, our vision is to equip a new generation of hope-proclaiming, grace-sharing, reproducing leaders, and to impact our generation as a mission base that plants hope-proclaiming, grace-sharing, reproducing churches for the glory of God.',
+    } as L,
+  },
+
+  address: {
+    street: '7575 Alden Bridge Dr',
+    city: 'The Woodlands',
+    state: 'TX',
+    zip: '77382',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=7575+Alden+Bridge+Dr%2C+The+Woodlands%2C+TX+77382',
+    embedUrl: 'https://www.google.com/maps?q=7575+Alden+Bridge+Dr,+The+Woodlands,+TX+77382&output=embed',
+  },
+  phone: '832-663-0720',
+  email: 'admin@nhcclife.org',
+  officeHours: { zh: '周二至周五 上午9点至下午4点', en: 'Tue–Fri, 9 AM–4 PM' } as L,
+
+  links: {
+    youtube: 'https://www.youtube.com/@nhccwworship9816',
+    // Uploads playlist of the channel above (UC… → UU…); always shows the newest video first.
+    youtubeUploadsEmbed: 'https://www.youtube.com/embed/videoseries?list=UUVi7lxxoZ1LbmjHlSd5gMnA',
+    give: 'https://nhcclife.tpsdb.com/Give/standard',
+    touchpoint: 'https://nhcclife.tpsdb.com',
+    bulletin: 'https://nhcclife.sharepoint.com/:b:/s/officeteam/IQDsLinLt6F-SaMK0j1QyCJZAaB8t5e1vywGuVbi1QyGwds?e=elfDdO',
+    appStore: 'https://apps.apple.com/app/id1592259685',
+    googlePlay: 'https://play.google.com/store/apps/details?id=org.nhcclife.mobile',
+    motherChurch: 'https://whcchome.org',
+  },
+};
+
+export type Zoom = { id: string; passcode: string; label?: L };
+
+export const services: { name: L; time: L; zoom: Zoom[] }[] = [
+  {
+    name: { zh: '华语崇拜', en: 'Chinese Worship' },
+    time: { zh: '主日 上午 9:30–10:45', en: 'Sundays 9:30–10:45 AM' },
+    zoom: [
+      { id: '276 696 149', passcode: 'hope' },
+      { id: '883 8138 9077', passcode: 'hope', label: { zh: '英文同步翻译', en: 'English interpretation' } },
+    ],
+  },
+  {
+    name: { zh: '英语崇拜', en: 'English Worship' },
+    time: { zh: '主日 上午 11:15–12:30', en: 'Sundays 11:15 AM–12:30 PM' },
+    zoom: [{ id: '906 507 290', passcode: 'hope' }],
+  },
+];
+
+// The full Sunday morning, hour by hour.
+export const sundaySchedule: { time: string; items: L[] }[] = [
+  {
+    time: '9:30–10:45',
+    items: [
+      { zh: '华语崇拜', en: 'Chinese Worship' },
+      { zh: '英文成人主日学', en: 'English Adult Bible Study' },
+      { zh: '青少年主日学', en: 'Youth Sunday School' },
+    ],
+  },
+  {
+    time: '11:15–12:30',
+    items: [
+      { zh: '英语崇拜', en: 'English Worship' },
+      { zh: '中文成人主日学', en: 'Chinese Adult Sunday School' },
+    ],
+  },
+  {
+    time: '9:30–12:30',
+    items: [{ zh: '儿童主日学（婴幼儿至六年级）', en: 'Kids Sunday School (infants–6th grade)' }],
+  },
+];
+
+export type Person = { name: string; en: string; role: L; email?: string; photo?: string; bio?: L };
+
+export const staff: Person[] = [
+  {
+    name: '何松坤',
+    en: 'Stephen Ho',
+    role: { zh: '主任牧师', en: 'Senior Pastor' },
+    email: 'stephen@nhcclife.org',
+    photo: '/images/staff-stephen-ho.jpg',
+    bio: {
+      zh: '何松坤牧师1965年受洗，1985年蒙神呼召事奉，毕业于台湾神学院获道学硕士，及美国正道福音神学院获教牧学博士学位。于2026年1月加入北区华人教会牧会。牧师与师母育有一女一子及三位孙女、一位孙子。',
+      en: 'Pastor Stephen Ho was baptized in 1965 and called by God to ministry in 1985. He graduated from Taiwan Theological Seminary with a Master of Divinity and earned his Doctor of Ministry from Logos Evangelical Seminary. He joined NHCCW for pastoral ministry in January 2026. He and his wife have a daughter, a son, three granddaughters and a grandson.',
+    },
+  },
+  {
+    name: '魏弘维',
+    en: 'Naaman Wei',
+    role: { zh: '中文牧师', en: 'Chinese Pastor' },
+    email: 'naaman@nhcclife.org',
+    photo: '/images/staff-naaman-wei.jpg',
+    bio: {
+      zh: '魏弘维成长于台湾台北，1996年赴美研读商学硕士时信主。毕业后在中国华东、华南及美国两地工作，负责公司供应链业务。他与妻子林宛瑜育有一子一女，2020年于正道福音神学院道学硕士毕业。他享受真诚的对话，并期望能把神学知识应用到实际生活中。',
+      en: 'Naaman Wei was born and raised in Taipei, Taiwan, and became a Christian while pursuing an MBA at the University of Houston. He then worked in supply chain for international companies in China and the US. He is married to Emily Lin and they have two children, Caroline and Nathan. He earned his Master of Divinity from Logos Evangelical Seminary in 2020. He enjoys hearty conversations and applying Biblical principles to daily life.',
+    },
+  },
+  {
+    name: '黄丽丝',
+    en: 'Lie Sie Oei',
+    role: { zh: '学生主任', en: 'Student Director' },
+    email: 'liesie@nhcclife.org',
+    photo: '/images/staff-lie-sie-oei.jpg',
+    bio: {
+      zh: '黄丽丝主任在英国期间曾是专业的精神科护士，获得教育学课程与教学学士学位，并辅修中学（4–8年级）数学教学。她于2015年加入休斯顿北区华人教会开始事奉，2020年毕业于 Grace 神学院，获圣经研究硕士学位。她与先生 Kean Seng 育有四个孩子：Andrew、Sara、David 和 Joshua。',
+      en: 'Lie Sie Oei is a trained psychiatric nurse from England. She holds a bachelor’s degree in Curriculum and Instruction with a minor in middle school mathematics, and a Master’s in Biblical Studies from Grace School of Theology. She joined the NHCC staff in 2015. She is married to Kean Seng and has four children: Andrew, Sara, David and Joshua.',
+    },
+  },
+  {
+    name: '岑均培',
+    en: 'Jason Sham',
+    role: { zh: '青少年特约传道', en: 'Youth Ministry Resident' },
+    email: 'jason@nhcclife.org',
+    bio: {
+      zh: '岑均培毕业于达拉斯神学院，获得神学硕士学位；他还获得了美术学士学位。',
+      en: 'Jason Sham graduated from Dallas Theological Seminary with a Master of Theology. He also holds a Bachelor of Fine Arts.',
+    },
+  },
+];
+
+export const council: { term: string; members: Person[] } = {
+  term: '2026–2027',
+  members: [
+    { name: '欧尚黎', en: 'Shangli Ou', role: { zh: '长执会主席 · 敬拜事工', en: 'Council Chair · Chinese Worship' } },
+    { name: '郭永健', en: 'YeongJen Kuo', role: { zh: '长老', en: 'Elder' } },
+    { name: '刘法刚', en: 'Louis Liu', role: { zh: '会友事工（暂代）· 中文成人教育', en: 'Membership (interim) · Chinese Adult Education' } },
+    { name: '胡云涛', en: 'Yuntao Hu', role: { zh: '总务事工', en: 'General Affairs' } },
+    { name: '郑雅方', en: 'Yafang Cheng', role: { zh: '儿童事工', en: 'Children’s Ministry' } },
+    { name: '陈健德', en: 'George Chan', role: { zh: '宣教事工', en: 'Missions' } },
+    { name: '王晨女', en: 'Sue Wang', role: { zh: '财务事工', en: 'Treasury' } },
+    { name: '单志平', en: 'Zhiping Shan', role: { zh: '小组事工', en: 'Small Groups' } },
+    { name: '王晓龙', en: 'Xiaolong Wang', role: { zh: '家庭事工', en: 'Family Ministry' } },
+    { name: '李建成', en: 'Kean Seng Lee', role: { zh: '英文事工', en: 'English Ministry' } },
+    { name: '李向前', en: 'Xiangqian Li', role: { zh: '信息技术和媒体事工', en: 'IT & Media' } },
+    { name: '邓福真', en: 'Furjen Deng', role: { zh: '关怀事工', en: 'Caring Ministry' } },
+    { name: '王红', en: 'Catherine Wang', role: { zh: '青少年事工', en: 'Youth Ministry' } },
+  ],
+};
+
+export type Ministry = {
+  slug: 'kids' | 'youth' | 'adults' | 'marriage-family';
+  name: L;
+  eyebrow: L;
+  intro: L;
+  verse?: { text: L; ref: L };
+  blocks: { title: L; body?: L; schedule?: L[]; contact?: { name: L; email?: string } }[];
+  image: string;
+};
+
+export const ministries: Ministry[] = [
+  {
+    slug: 'kids',
+    name: { zh: '儿童事工', en: 'Kids' },
+    eyebrow: { zh: '婴幼儿至六年级', en: 'Infants through 6th grade' },
+    intro: {
+      zh: '每个主日上午，孩子们在安全、有爱的环境中认识神的话语，从小在主里扎根。',
+      en: 'Every Sunday morning, kids learn God’s Word in a safe and loving place, putting down roots in Christ from an early age.',
+    },
+    image: '/images/kids.jpg',
+    blocks: [
+      {
+        title: { zh: '主日时间表', en: 'Sunday schedule' },
+        schedule: [
+          { zh: '9:30–11:00 分班课程：学前–K、1–2年级、3–6年级', en: '9:30–11:00 Classes: Pre-K–K, grades 1–2, grades 3–6' },
+          { zh: '11:00–11:15 户外活动', en: '11:00–11:15 Outdoor time' },
+          { zh: '11:15–12:30 儿童崇拜', en: '11:15–12:30 Kids worship' },
+        ],
+      },
+      {
+        title: { zh: '各年龄班级', en: 'Classes for every age' },
+        body: {
+          zh: 'First Step（三岁以下）、学前至幼稚园、一至六年级。儿童主日学从上午9:30到12:30，与华语和英语崇拜同时进行。',
+          en: 'First Step (under 3), Preschool–Kindergarten, and 1st–6th grade. Kids Sunday school runs 9:30 AM–12:30 PM, covering both the Chinese and English services.',
+        },
+        contact: { name: { zh: '黄丽丝 学生主任', en: 'Lie Sie Oei, Student Director' }, email: 'liesie@nhcclife.org' },
+      },
+    ],
+  },
+  {
+    slug: 'youth',
+    name: { zh: '青少年事工', en: 'Youth' },
+    eyebrow: { zh: '初中与高中', en: 'Middle & high school' },
+    intro: {
+      zh: '我们的异象是让学生认识基督，并使人认识基督：在团契中经历群体，在真道中遇见基督，并藉着一同研读和分享神的话语而生命改变。',
+      en: 'Our vision is for students to know Christ and make Him known: to experience community, encounter Christ, and be transformed by studying and sharing God’s Word together.',
+    },
+    verse: {
+      text: {
+        zh: '我们务要认识耶和华，竭力追求认识他。',
+        en: 'Let us know; let us press on to know the Lord.',
+      },
+      ref: { zh: '何西阿书 6:3', en: 'Hosea 6:3' },
+    },
+    image: '/images/youth.jpg',
+    blocks: [
+      {
+        title: { zh: '聚会时间', en: 'When we meet' },
+        schedule: [
+          { zh: '周五 晚上 7:30–9:00 青少年团契', en: 'Fridays 7:30–9:00 PM Youth Fellowship' },
+          { zh: '主日 上午 9:30–10:45 青少年主日学', en: 'Sundays 9:30–10:45 AM Sunday School' },
+        ],
+      },
+      {
+        title: { zh: '联络我们', en: 'Get in touch' },
+        body: { zh: '欢迎带朋友一起来！', en: 'Bring a friend. Everyone is welcome.' },
+        contact: { name: { zh: '岑均培 青少年特约传道', en: 'Jason Sham, Youth Ministry Resident' }, email: 'jason@nhcclife.org' },
+      },
+    ],
+  },
+  {
+    slug: 'adults',
+    name: { zh: '成人事工', en: 'Adults' },
+    eyebrow: { zh: '主日学 · 青年团契', en: 'Sunday school · Young professionals' },
+    intro: {
+      zh: '在主日学和团契中，一同系统地学习圣经，在主里彼此扶持、一起成长。',
+      en: 'Study Scripture together on Sunday mornings and grow alongside others who are following Jesus.',
+    },
+    image: '/images/adults.jpg',
+    blocks: [
+      {
+        title: { zh: '新生命学苑（成人主日学）', en: 'Adult Sunday School' },
+        schedule: [
+          { zh: '主日 9:30–10:45 英文成人主日学', en: 'Sundays 9:30–10:45 AM English Bible Study' },
+          { zh: '主日 11:15–12:30 中文成人主日学', en: 'Sundays 11:15 AM–12:30 PM Chinese Sunday School' },
+        ],
+        contact: { name: { zh: '刘法刚 执事', en: 'Louis Liu, Deacon' } },
+      },
+      {
+        title: { zh: '青年团契（YPF）', en: 'Young Professionals Fellowship (YPF)' },
+        body: {
+          zh: '为大学毕业后的青年专业人士而设，一起查经、分享生活。',
+          en: 'For young professionals after college: Bible study, friendship and life together.',
+        },
+        contact: { name: { zh: '江晓杰', en: 'David Kong' }, email: 'davidkong@nhcclife.org' },
+      },
+    ],
+  },
+  {
+    slug: 'marriage-family',
+    name: { zh: '婚姻与家庭', en: 'Marriage & Family' },
+    eyebrow: { zh: '夫妻 · 长青', en: 'Couples · Seniors' },
+    intro: {
+      zh: '关怀夫妻与长辈，建立以基督为中心的家庭。',
+      en: 'Caring for couples and seniors, and building Christ-centered homes.',
+    },
+    image: '/images/family.jpg',
+    blocks: [
+      {
+        title: { zh: '婚姻与长青聚会', en: 'Marriage & Seniors gathering' },
+        schedule: [{ zh: '每周四 上午 10:00–12:00（教会）', en: 'Thursdays 10 AM–12 PM at church' }],
+        contact: { name: { zh: '王晓龙 执事', en: 'Xiaolong Wang, Deacon' } },
+      },
+    ],
+  },
+];
+
+export const smallGroups = {
+  contact: { zh: '单志平 执事', en: 'Zhiping Shan, Deacon' } as L,
+  groups: [
+    { name: 'Jars of Clay', leaders: 'Bart & Wendy', lang: 'en' },
+    { name: 'Alpha', leaders: 'Abel & Isabel', lang: 'en' },
+    { name: 'Peacemakers 国际家庭小组', leaders: 'Don & Nancy', lang: 'en' },
+    { name: 'Conroe / Huntsville', leaders: '邓福真', lang: 'zh' },
+    { name: '新生命', leaders: '杨博淳', lang: 'zh' },
+    { name: '奶与蜜', leaders: '余开异', lang: 'zh' },
+    { name: '溪水边', leaders: '王晓龙', lang: 'zh' },
+    { name: '知行', leaders: '刘法刚', lang: 'zh' },
+    { name: '合一', leaders: '单志平', lang: 'zh' },
+    { name: '归真', leaders: '陈少辉', lang: 'zh' },
+    { name: '春城一组', leaders: '纪辉', lang: 'zh' },
+    { name: '春城二组', leaders: '徐啧良', lang: 'zh' },
+    { name: '春城三组', leaders: '丁巍', lang: 'zh' },
+    { name: '林城一组', leaders: '毕维麟', lang: 'zh' },
+    { name: '同心', leaders: '魏兆安', lang: 'zh' },
+  ],
+};
+
+export const outreach = {
+  contact: { zh: '陈健德 执事', en: 'George Chan, Deacon' } as L,
+  local: [
+    {
+      title: { zh: '公园早餐', en: 'Breakfast in the Park' },
+      body: { zh: '在 Conroe 的 Lewis Park 为无家可归的朋友预备早餐与关怀。', en: 'Serving breakfast and friendship to neighbors experiencing homelessness at Lewis Park in Conroe.' },
+    },
+    {
+      title: { zh: '光盐社', en: 'Light & Salt' },
+      body: { zh: '透过光盐社的社区服务，在生活中活出基督的爱。', en: 'Community service through the Light & Salt society, showing Christ’s love in practical ways.' },
+    },
+    {
+      title: { zh: '探访关怀', en: 'Visitation' },
+      body: { zh: '探访住院及在家的弟兄姐妹，为他们祷告。', en: 'Visiting and praying with people in the hospital and at home.' },
+    },
+  ],
+  missions: [
+    { place: { zh: '肯尼亚', en: 'Kenya' }, body: { zh: '短宣队支持肯尼亚北部的教会建立。', en: 'Short-term teams supporting church planting in northern Kenya.' } },
+    { place: { zh: '台湾', en: 'Taiwan' }, body: { zh: '短期宣教与当地教会同工。', en: 'Short-term mission alongside local churches.' } },
+    { place: { zh: '越南', en: 'Vietnam' }, body: { zh: '短期宣教。', en: 'Short-term mission.' } },
+    { place: { zh: '德州 Rio Grande Valley', en: 'Rio Grande Valley, TX' }, body: { zh: '与 McAllen 大河谷浸信会合办暑期圣经学校及圣诞福音活动。', en: 'Vacation Bible School and Christmas outreach with Rio Grande Valley Baptist in McAllen.' } },
+    { place: { zh: '西德州', en: 'West Texas' }, body: { zh: '十二月探访与短宣。', en: 'December visits and short-term mission.' } },
+  ],
+};
+
+export const care = {
+  contact: { zh: '邓福真 执事', en: 'Furjen Deng, Deacon' } as L,
+  prayerMeeting: {
+    title: { zh: '2026–2030 教会扩展祷告会', en: '2026–2030 Church Expansion Prayer Meeting' } as L,
+    when: { zh: '每月一次 周三 晚上 7:30–8:30', en: 'Monthly on Wednesdays, 7:30–8:30 PM' } as L,
+    zoom: { id: '879 4185 5655', passcode: 'hope' },
+  },
+};
+
+// One-off dated events. Past events hide themselves automatically.
+export type ChurchEvent = { date: string; endDate?: string; time?: L; title: L; body?: L; image?: string; link?: string };
+
+export const events: ChurchEvent[] = [
+  {
+    date: '2026-12-09',
+    time: { zh: '晚上 7:30–8:30 · Zoom', en: '7:30–8:30 PM · Zoom' },
+    title: { zh: '教会扩展祷告会', en: 'Church Expansion Prayer Meeting' },
+    body: { zh: 'Zoom 879 4185 5655 / 密码 hope', en: 'Zoom 879 4185 5655 / passcode hope' },
+    image: '/images/prayer.jpg',
+  },
+];
+
+// Weekly rhythm, shown alongside dated events.
+export const weekly: { day: L; time: L; title: L; href: string; image: string }[] = [
+  { day: { zh: '主日', en: 'Sunday' }, time: { zh: '上午 9:30', en: '9:30 AM' }, title: { zh: '华语崇拜', en: 'Chinese Worship' }, href: 'attend', image: '/images/worship.jpg' },
+  { day: { zh: '主日', en: 'Sunday' }, time: { zh: '上午 11:15', en: '11:15 AM' }, title: { zh: '英语崇拜', en: 'English Worship' }, href: 'attend', image: '/images/worship-2.jpg' },
+  { day: { zh: '周四', en: 'Thursday' }, time: { zh: '上午 10:00', en: '10:00 AM' }, title: { zh: '婚姻与长青聚会', en: 'Marriage & Seniors' }, href: 'marriage-family', image: '/images/family.jpg' },
+  { day: { zh: '周五', en: 'Friday' }, time: { zh: '晚上 7:30', en: '7:30 PM' }, title: { zh: '青少年团契', en: 'Youth Fellowship' }, href: 'youth', image: '/images/youth.jpg' },
+];
+
+export const giving = {
+  funds: [
+    { zh: '经常费', en: 'General Fund' },
+    { zh: '差传', en: 'Missions' },
+    { zh: '建堂', en: 'Building Fund' },
+    { zh: '慈惠', en: 'Benevolence' },
+  ] as L[],
+  zelle: 'offering@nhcclife.org',
+  checkPayee: 'New Hope Christian Church (NHCC)',
+  contactEmail: 'offering@nhcclife.org',
+  dafProviders: ['Fidelity', 'Bank of America', 'Wells Fargo', 'T. Rowe Price'],
+};
+
+export const beliefs: { title: L; body: L }[] = [
+  {
+    title: { zh: '三位一体的神', en: 'The Triune God' },
+    body: {
+      zh: '我们相信独一的真神，永远以圣父、圣子、圣灵三位一体存在。',
+      en: 'We believe in one true God, eternally existing as Father, Son and Holy Spirit.',
+    },
+  },
+  {
+    title: { zh: '耶稣基督', en: 'Jesus Christ' },
+    body: {
+      zh: '我们相信耶稣基督道成肉身，由童贞女所生，为我们的罪受死、复活、升天，并将再来。',
+      en: 'We believe Jesus Christ became flesh, was born of a virgin, died for our sins, rose again, ascended to heaven, and will return.',
+    },
+  },
+  {
+    title: { zh: '圣灵', en: 'The Holy Spirit' },
+    body: {
+      zh: '我们相信圣灵是保惠师，使人重生，并内住在信徒心中。',
+      en: 'We believe the Holy Spirit is the Comforter who gives new birth and lives in every believer.',
+    },
+  },
+  {
+    title: { zh: '圣经', en: 'The Bible' },
+    body: {
+      zh: '我们相信新旧约圣经六十六卷都是神所默示，无谬误，是信仰与生活的最高准则。',
+      en: 'We believe the 66 books of the Bible are inspired by God and without error, the final authority for faith and life.',
+    },
+  },
+  {
+    title: { zh: '救恩', en: 'Salvation' },
+    body: {
+      zh: '我们相信人按神的形像被造，却因罪堕落；唯有藉着圣灵重生、信靠基督，才能得救。',
+      en: 'We believe people are made in God’s image but fallen in sin, and are saved only through new birth by the Spirit and faith in Christ.',
+    },
+  },
+  {
+    title: { zh: '婚姻', en: 'Marriage' },
+    body: {
+      zh: '我们相信婚姻是神所设立，一男一女终身的盟约。',
+      en: 'We believe marriage is ordained by God as a lifelong covenant between one man and one woman.',
+    },
+  },
+  {
+    title: { zh: '教会与末世', en: 'The Church & the Last Things' },
+    body: {
+      zh: '我们相信教会是基督的身体；基督再来时，信者得永生，不信者受永刑。',
+      en: 'We believe the church is the body of Christ, and that at His return believers will receive eternal life and unbelievers eternal punishment.',
+    },
+  },
+];
+
+export const history: { year: string; text: L }[] = [
+  {
+    year: '2005',
+    text: {
+      zh: '在休斯顿西区中国教会（WHCC）汪永龙夫妇带领下，从 Spring 张志明小组分出部分组员，在赖弟兄夫妇家成立了 The Woodlands 第一个小组。',
+      en: 'Under the leadership of a couple from West Houston Chinese Church (WHCC), members of a Spring small group started the first small group in The Woodlands.',
+    },
+  },
+  {
+    year: '2006',
+    text: { zh: '相继成立第二、三、四小组。', en: 'Groups two, three and four began.' },
+  },
+  {
+    year: '2008',
+    text: { zh: 'WHCC 长执会确立在北区植堂的异象。', en: 'The WHCC council confirmed the vision to plant a church in North Houston.' },
+  },
+  {
+    year: '2009',
+    text: {
+      zh: '成立北区领导团队（NLT），联合聚会在 Hopepoint Anglican Church 开始。',
+      en: 'A North Leadership Team formed, and joint worship began at Hopepoint Anglican Church.',
+    },
+  },
+  {
+    year: '2010',
+    text: { zh: 'The Woodlands 第五小组及国际家庭小组成立。', en: 'The fifth Woodlands group and the International Family group began.' },
+  },
+  {
+    year: '2011',
+    text: { zh: '联合聚会迁至 Faith Bible Church。', en: 'Joint worship moved to Faith Bible Church.' },
+  },
+  {
+    year: '2012',
+    text: {
+      zh: '1月，WHCC 按立祝华达为北区植堂牧师；4月8日，休斯顿北区华人教会正式成立。',
+      en: 'In January WHCC ordained Pastor Chu as church-planting pastor, and on April 8 New Hope Christian Church was officially founded.',
+    },
+  },
+  {
+    year: '2026',
+    text: {
+      zh: '何松坤牧师加入牧会，教会以「主里扎根，爱里兴旺」迈向 2026–2030 异象。',
+      en: 'Pastor Stephen Ho joined, and the church stepped into its 2026–2030 vision: Rooted in Christ, Thriving in Love.',
+    },
+  },
+];

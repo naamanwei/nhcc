@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Zoom from '../../components/Zoom.astro';
+import { church, care } from '../../data/church';
+import { t, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const zh = lang === 'zh';
+const pm = care.prayerMeeting;
+const mail = `mailto:${church.email}?subject=${encodeURIComponent(zh ? '代祷请求' : 'Prayer request')}`;
+---
+
+<Base lang={lang} path="care" title={zh ? '祷告与关怀' : 'Prayer & Care'}>
+  <PageHero title={zh ? '祷告与关怀' : 'Prayer & Care'} image="/images/care-hero.jpg" />
+
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{zh ? '我们可以怎样为您祷告？' : 'How can we pray for you?'}</p>
+        <h2>{zh ? '您不需要独自面对' : 'You don’t have to walk alone'}</h2>
+        <p class="lede">
+          {zh
+            ? '无论是病痛、家庭、工作或信仰上的困难，我们都愿意为您祷告。关怀同工也会探访住院和在家的弟兄姐妹。'
+            : 'Whether it’s illness, family, work or questions of faith, we would be honored to pray for you. Our care team also visits people in the hospital and at home.'}
+        </p>
+        <div class="btn-row">
+          <a class="btn" href={mail}>{zh ? '提交代祷事项' : 'Send a Prayer Request'}</a>
+          <a class="btn btn-outline-dark" href={`tel:${church.phone.replace(/-/g, '')}`}>{church.phone}</a>
+        </div>
+        <p class="small">{zh ? '关怀事工负责：' : 'Caring ministry: '}{t(lang, care.contact)}</p>
+      </div>
+      <div class="card center pm">
+        <p class="eyebrow">{t(lang, pm.when)}</p>
+        <h3>{t(lang, pm.title)}</h3>
+        <p>
+          {zh
+            ? '每月一次，全教会一同为「主里扎根，爱里兴旺」的2026–2030异象和教会扩展祷告。'
+            : 'Once a month the whole church prays together for our 2026–2030 vision and the growth of the church.'}
+        </p>
+        <Zoom lang={lang} zoom={[pm.zoom]} />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .small { font-size: 0.95rem; color: var(--ink-soft); margin-top: 16px; }
+  .pm { padding: 40px 32px; background: var(--sand); box-shadow: none; }
+</style>

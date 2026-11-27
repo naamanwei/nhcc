@@ -1,0 +1,137 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Zoom from '../../components/Zoom.astro';
+import { church, services, sundaySchedule } from '../../data/church';
+import { ui, t, href, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const zh = lang === 'zh';
+const a = church.address;
+const jumps = [
+  { id: 'times', label: zh ? '崇拜时间' : 'Service Times' },
+  { id: 'sunday', label: zh ? '主日安排' : 'Sunday Morning' },
+  { id: 'location', label: zh ? '地址' : 'Location' },
+  { id: 'online', label: zh ? '线上参加' : 'Join Online' },
+];
+const expect = [
+  {
+    title: { zh: '两种语言', en: 'Two languages' },
+    body: {
+      zh: '华语崇拜在上午9:30，英语崇拜在上午11:15。华语崇拜另有 Zoom 英文同步翻译。',
+      en: 'Chinese worship is at 9:30 AM and English worship at 11:15 AM. The Chinese service also has live English interpretation on Zoom.',
+    },
+  },
+  {
+    title: { zh: '为孩子预备', en: 'Something for your kids' },
+    body: {
+      zh: '儿童主日学从9:30到12:30，婴幼儿至六年级都有专属班级；青少年有自己的主日学。',
+      en: 'Kids Sunday school runs 9:30 AM–12:30 PM with classes from infants through 6th grade. Teens have their own Sunday school.',
+    },
+  },
+  {
+    title: { zh: '大约75分钟', en: 'About 75 minutes' },
+    body: {
+      zh: '每堂崇拜约75分钟，包括诗歌敬拜、祷告和讲道。另一个时段是成人主日学，欢迎参加。',
+      en: 'Each service lasts about 75 minutes, with singing, prayer and a message from the Bible. Adult Sunday school meets in the other hour.',
+    },
+  },
+];
+---
+
+<Base lang={lang} path="attend" title={t(lang, ui.planToAttend)}>
+  <PageHero title={t(lang, ui.planToAttend)} image="/images/attend-hero.jpg" jumps={jumps} jumpLabel={t(lang, ui.onThisPage)}>
+    <p>{zh ? '我们很期待在主日见到您！' : 'We can’t wait to meet you this Sunday.'}</p>
+  </PageHero>
+
+  <section class="section" id="times">
+    <div class="container">
+      <h2 class="center">{zh ? '主日崇拜' : 'Sunday Worship'}</h2>
+      <div class="grid grid-2 times">
+        {services.map((s) => (
+          <div class="card time-card">
+            <p class="eyebrow">{t(lang, s.name)}</p>
+            <p class="display big">{t(lang, s.time)}</p>
+            <Zoom lang={lang} zoom={s.zoom} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight band-sand">
+    <div class="container">
+      <h2 class="center">{zh ? '第一次来，可以期待什么？' : 'What to expect'}</h2>
+      <div class="grid grid-3" style="margin-top:32px">
+        {expect.map((e) => (
+          <div class="card">
+            <h3>{t(lang, e.title)}</h3>
+            <p>{t(lang, e.body)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sunday">
+    <div class="container narrow">
+      <h2 class="center">{zh ? '主日上午安排' : 'Sunday Morning at a Glance'}</h2>
+      <div class="sched">
+        {sundaySchedule.map((row) => (
+          <div class="row">
+            <span class="display when">{row.time}</span>
+            <ul class="list-clean">
+              {row.items.map((i) => <li>{t(lang, i)}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="center btn-row">
+        <a class="btn btn-outline-dark" href={href(lang, 'kids')}>{zh ? '儿童事工' : 'Kids'}</a>
+        <a class="btn btn-outline-dark" href={href(lang, 'youth')}>{zh ? '青少年事工' : 'Youth'}</a>
+        <a class="btn btn-outline-dark" href={href(lang, 'adults')}>{zh ? '成人主日学' : 'Adult Classes'}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-primary" id="location">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">{t(lang, ui.visit)}</p>
+        <h2>{a.street}<br />{a.city}, {a.state} {a.zip}</h2>
+        <p>{zh ? '欢迎提早几分钟到达，把这里当作自己的家。' : 'Come a few minutes early and make yourself at home.'}</p>
+        <div class="btn-row">
+          <a class="btn" href={a.mapsUrl} target="_blank" rel="noopener">{t(lang, ui.directions)}</a>
+          <a class="btn btn-outline" href={`tel:${church.phone.replace(/-/g, '')}`}>{church.phone}</a>
+        </div>
+      </div>
+      <iframe class="map-embed" src={a.embedUrl} title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <section class="section tight" id="online">
+    <div class="container narrow center">
+      <h2>{zh ? '无法亲自来？' : 'Can’t make it in person?'}</h2>
+      <p class="lede">
+        {zh
+          ? '每堂崇拜都可以透过 Zoom 同步参加，华语崇拜的录影也会上传到 YouTube。'
+          : 'Both services stream live on Zoom, and Chinese worship recordings are posted to YouTube afterward.'}
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-green" href={href(lang, 'messages')}>{zh ? '观看讲道' : 'Watch Messages'}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .times { margin-top: 32px; }
+  .time-card { text-align: center; padding: 36px 28px; }
+  .big { font-size: clamp(1.35rem, 6vw, 2.6rem); color: var(--primary); margin: 0 0 14px; white-space: nowrap; }
+  .sched { margin: 32px 0; }
+  .row { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid rgb(0 0 0 / 0.08); align-items: baseline; }
+  .when { font-size: 1.6rem; color: var(--orange-ink); }
+  .row li { font-size: 1.1rem; font-weight: 500; padding: 2px 0; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 4px; } }
+</style>

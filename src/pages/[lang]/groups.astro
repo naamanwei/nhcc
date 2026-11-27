@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { church, smallGroups } from '../../data/church';
+import { t, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const zh = lang === 'zh';
+const english = smallGroups.groups.filter((g) => g.lang === 'en');
+const chinese = smallGroups.groups.filter((g) => g.lang === 'zh');
+const mail = `mailto:${church.email}?subject=${encodeURIComponent(zh ? '我想加入小组' : 'Joining a small group')}`;
+---
+
+<Base lang={lang} path="groups" title={zh ? '小组' : 'Small Groups'}>
+  <PageHero title={zh ? '小组' : 'Small Groups'} eyebrow={zh ? '在生活中彼此连结' : 'Life is better together'} image="/images/groups-hero.jpg">
+    <p>
+      {zh
+        ? '小组是我们教会生活的核心。在家中一起查经、祷告、分享生活，在主里彼此扶持。'
+        : 'Small groups are the heart of life at NHCC: friends meeting in homes to study the Bible, pray and share life.'}
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2 cols">
+        <div>
+          <h2>{zh ? '中文小组' : 'Chinese-speaking Groups'}</h2>
+          <ul class="list-clean groups">
+            {chinese.map((g) => <li><strong>{g.name}</strong><span>{g.leaders}</span></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>{zh ? '英文小组' : 'English-speaking Groups'}</h2>
+          <ul class="list-clean groups">
+            {english.map((g) => <li><strong>{g.name}</strong><span>{g.leaders}</span></li>)}
+          </ul>
+          <div class="card join">
+            <h3>{zh ? '想加入小组？' : 'Ready to join?'}</h3>
+            <p>
+              {zh
+                ? '请联络教会办公室，我们会帮您找到离家近、适合您的小组。'
+                : 'Contact the church office and we’ll help you find a group near you.'}
+            </p>
+            <p class="small">{zh ? '小组事工负责：' : 'Small groups ministry: '}{t(lang, smallGroups.contact)}</p>
+            <a class="btn" href={mail}>{zh ? '联络我们' : 'Get Connected'}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cols { align-items: start; gap: 48px; }
+  .groups { margin: 20px 0 32px; }
+  .groups li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 4px; border-bottom: 1px solid rgb(0 0 0 / 0.08); }
+  .groups strong { color: var(--primary); font-weight: 700; }
+  .groups span { color: var(--ink-soft); text-align: right; }
+  .join { background: var(--sand); box-shadow: none; }
+  .small { font-size: 0.95rem; color: var(--ink-soft); }
+</style>

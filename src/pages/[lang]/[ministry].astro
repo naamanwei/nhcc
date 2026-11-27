@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { ministries, type Ministry } from '../../data/church';
+import { ui, t, href, langs, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => ministries.map((m) => ({ params: { lang, ministry: m.slug }, props: { m } })));
+}
+const lang = Astro.params.lang as Lang;
+const { m } = Astro.props as { m: Ministry };
+const zh = lang === 'zh';
+const siblings = ministries.filter((x) => x.slug !== m.slug);
+---
+
+<Base lang={lang} path={m.slug} title={t(lang, m.name)} image={m.image}>
+  <PageHero title={t(lang, m.name)} eyebrow={t(lang, m.eyebrow)} image={m.image} />
+
+  <section class="section">
+    <div class="container narrow center">
+      <p class="lede intro">{t(lang, m.intro)}</p>
+      {m.verse && (
+        <blockquote>
+          <p>“{t(lang, m.verse.text)}”</p>
+          <cite>{t(lang, m.verse.ref)}</cite>
+        </blockquote>
+      )}
+    </div>
+  </section>
+
+  <section class="section tight band-sand">
+    <div class="container">
+      <div class:list={['grid', m.blocks.length > 1 ? 'grid-2' : 'one']}>
+        {m.blocks.map((b) => (
+          <div class="card block">
+            <h3>{t(lang, b.title)}</h3>
+            {b.body && <p>{t(lang, b.body)}</p>}
+            {b.schedule && (
+              <ul class="schedule">
+                {b.schedule.map((s) => <li>{t(lang, s)}</li>)}
+              </ul>
+            )}
+            {b.contact && (
+              <p class="contact">
+                <span>{zh ? '联络：' : 'Contact: '}</span>
+                <strong>{t(lang, b.contact.name)}</strong>
+                {b.contact.email && <> · <a href={`mailto:${b.contact.email}`}>{b.contact.email}</a></>}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container center">
+      <h3>{zh ? '其他家庭事工' : 'More for your family'}</h3>
+      <div class="btn-row" style="margin-top:20px">
+        {siblings.map((s) => <a class="btn btn-outline-dark" href={href(lang, s.slug)}>{t(lang, s.name)}</a>)}
+        <a class="btn" href={href(lang, 'attend')}>{t(lang, ui.planToAttend)}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { font-size: clamp(1.15rem, 2vw, 1.4rem); color: var(--ink); font-weight: 500; }
+  blockquote { margin: 28px auto 0; max-width: 600px; }
+  blockquote p { font-size: 1.25rem; font-style: italic; color: var(--primary); margin-bottom: 6px; }
+  cite { font-style: normal; font-weight: 700; color: var(--orange-ink); }
+  .one { max-width: 720px; margin-inline: auto; }
+  .block { padding: 32px; }
+  .contact { margin: 0; padding-top: 6px; }
+  .contact a { font-weight: 600; color: var(--primary); }
+</style>

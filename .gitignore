@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Local preview config (machine-specific paths)
+.claude/launch.json

@@ -1,0 +1,219 @@
+---
+import { church } from '../data/church';
+import { nav, ui, t, href, other, type Lang } from '../i18n';
+
+interface Props { lang: Lang; path: string }
+const { lang, path } = Astro.props;
+const isActive = (p?: string) => p && (path === p || path.startsWith(`${p}/`));
+---
+
+<header class="site-header" data-header>
+  <div class="bar container">
+    <a class="brand" href={href(lang)} aria-label={t(lang, church.name)}>
+      <img src="/images/logo-mark.png" alt="" width="52" height="52" />
+      <span class="wordmark">
+        {lang === 'zh' ? (
+          <>
+            <span class="w1">{church.name.zh}</span>
+            <span class="w2">New Hope Christian Church</span>
+          </>
+        ) : (
+          <>
+            <span class="w1">New Hope</span>
+            <span class="w2">Christian Church</span>
+          </>
+        )}
+      </span>
+    </a>
+
+    <nav class="menu" aria-label="Main">
+      <ul>
+        {nav.map((g) => (
+          <li class:list={['top', { 'has-sub': g.items }]}>
+            {g.items ? (
+              <>
+                <button type="button" class:list={['top-link', { active: g.items.some((i) => isActive(i.path)) }]} aria-haspopup="true">
+                  {t(lang, g.label)}
+                  <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.8" fill="none" /></svg>
+                </button>
+                <ul class="sub">
+                  {g.items.map((i) => (
+                    <li><a href={href(lang, i.path)} aria-current={isActive(i.path) ? 'page' : undefined}>{t(lang, i.label)}</a></li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <a class:list={['top-link', { active: isActive(g.path) }]} href={href(lang, g.path)}>{t(lang, g.label)}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="btn btn-sm" href={href(lang, 'give')}>{t(lang, ui.give)}</a>
+      <a class="btn btn-sm btn-red" href={church.links.bulletin} target="_blank" rel="noopener">{t(lang, ui.bulletin)}</a>
+      <a class="lang-link" href={href(other(lang), path)} hreflang={other(lang)} lang={other(lang)} data-set-lang={other(lang)}>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.93 9h-3.02a15.7 15.7 0 0 0-1.38-6.02A8.03 8.03 0 0 1 18.93 11ZM12 4.04c.9 1.3 1.73 3.5 1.9 6.96h-3.8c.17-3.46 1-5.66 1.9-6.96ZM9.47 4.98A15.7 15.7 0 0 0 8.09 11H5.07a8.03 8.03 0 0 1 4.4-6.02ZM5.07 13h3.02c.12 2.3.6 4.39 1.38 6.02A8.03 8.03 0 0 1 5.07 13ZM12 19.96c-.9-1.3-1.73-3.5-1.9-6.96h3.8c-.17 3.46-1 5.66-1.9 6.96Zm2.53-.94A15.7 15.7 0 0 0 15.91 13h3.02a8.03 8.03 0 0 1-4.4 6.02Z"/></svg>
+        {t(lang, ui.language)}
+      </a>
+    </div>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" data-burger>
+      <span class="sr-only">{t(lang, ui.menu)}</span>
+      <span class="lines" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="drawer" id="drawer" data-drawer hidden>
+    <div class="drawer-panel">
+      <button class="drawer-close" type="button" data-close>
+        <span class="sr-only">{t(lang, ui.close)}</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+      </button>
+      <ul class="drawer-nav">
+        {nav.map((g) => (
+          <li>
+            {g.items ? (
+              <details open={g.items.some((i) => isActive(i.path))}>
+                <summary>{t(lang, g.label)}</summary>
+                <ul>
+                  {g.items.map((i) => <li><a href={href(lang, i.path)}>{t(lang, i.label)}</a></li>)}
+                </ul>
+              </details>
+            ) : (
+              <a class="drawer-top" href={href(lang, g.path)}>{t(lang, g.label)}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="drawer-actions">
+        <a class="btn" href={href(lang, 'give')}>{t(lang, ui.give)}</a>
+        <a class="btn btn-red" href={church.links.bulletin} target="_blank" rel="noopener">{t(lang, ui.bulletin)}</a>
+        <a class="btn btn-outline-dark" href={href(other(lang), path)} lang={other(lang)} data-set-lang={other(lang)}>{t(lang, ui.language)}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const burger = header?.querySelector<HTMLButtonElement>('[data-burger]');
+  const drawer = header?.querySelector<HTMLElement>('[data-drawer]');
+  const open = (on: boolean) => {
+    if (!drawer || !burger) return;
+    if (on) {
+      drawer.hidden = false;
+      requestAnimationFrame(() => drawer.classList.add('open'));
+    } else {
+      drawer.classList.remove('open');
+      setTimeout(() => (drawer.hidden = true), 250);
+    }
+    burger.setAttribute('aria-expanded', String(on));
+    document.body.style.overflow = on ? 'hidden' : '';
+  };
+  burger?.addEventListener('click', () => open(true));
+  drawer?.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement;
+    if (el === drawer || el.closest('[data-close]')) open(false);
+  });
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && open(false));
+  window.addEventListener('scroll', () => header?.classList.toggle('scrolled', window.scrollY > 8), { passive: true });
+  document.querySelectorAll<HTMLElement>('[data-set-lang]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('nhcc-lang', a.dataset.setLang || ''); } catch {}
+    }),
+  );
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--white);
+    transition: box-shadow 0.2s ease;
+  }
+  .site-header.scrolled { box-shadow: 0 2px 18px rgb(0 0 0 / 0.08); }
+  .bar { display: flex; align-items: center; gap: 24px; height: var(--header-h); max-width: 1360px; }
+
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+  .brand img { width: 52px; height: 52px; border-radius: 10px; }
+  .wordmark { display: flex; flex-direction: column; line-height: 1; }
+  .w1 { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; text-transform: uppercase; color: var(--primary); letter-spacing: 0.02em; }
+  .w2 { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; text-transform: uppercase; color: var(--orange-ink); letter-spacing: 0.12em; margin-top: 3px; }
+  :global(html[lang='zh']) .w1 { font-size: 1.25rem; letter-spacing: 0.06em; }
+  :global(html[lang='zh']) .w2 { font-size: 0.72rem; }
+
+  .menu { margin-inline: auto; }
+  .menu > ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .top { position: relative; }
+  .top-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 14px;
+    background: none; border: 0; cursor: pointer;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--primary); text-decoration: none;
+    border-radius: 8px;
+  }
+  .top-link:hover, .top-link.active { color: var(--orange-ink); }
+  .sub {
+    position: absolute; top: 100%; left: 50%; translate: -50% 6px;
+    min-width: 220px; list-style: none; margin: 0; padding: 10px;
+    background: var(--white); border-radius: 12px;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.14);
+    opacity: 0; visibility: hidden; transition: opacity 0.15s ease, translate 0.15s ease;
+  }
+  .sub::before { content: ''; position: absolute; inset: -14px 0 auto; height: 14px; }
+  .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; translate: -50% 0; }
+  .sub a {
+    display: block; padding: 10px 14px; border-radius: 8px;
+    text-decoration: none; font-weight: 500; color: var(--ink);
+  }
+  .sub a:hover, .sub a[aria-current='page'] { background: var(--band); color: var(--primary); }
+
+  .actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .lang-link {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
+    font-weight: 700; font-size: 0.9rem; color: var(--primary); text-decoration: none;
+  }
+  .lang-link:hover { color: var(--orange-ink); }
+
+  .burger { display: none; margin-left: auto; width: 48px; height: 48px; border: 0; background: none; cursor: pointer; border-radius: 10px; }
+  .lines { display: grid; gap: 6px; width: 26px; margin: auto; }
+  .lines i { display: block; height: 3px; border-radius: 3px; background: var(--primary); }
+
+  .drawer { position: fixed; inset: 0; background: rgb(0 0 0 / 0); transition: background 0.25s ease; z-index: 60; }
+  .drawer.open { background: rgb(0 0 0 / 0.45); }
+  .drawer-panel {
+    position: absolute; top: 0; right: 0; bottom: 0; width: min(88vw, 420px);
+    background: var(--white); padding: 76px 24px 32px; overflow-y: auto;
+    translate: 100% 0; transition: translate 0.25s ease;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .drawer.open .drawer-panel { translate: 0 0; }
+  .drawer-close { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border: 0; background: var(--band); border-radius: 50%; color: var(--primary); cursor: pointer; display: grid; place-items: center; }
+  .drawer-nav, .drawer-nav ul { list-style: none; margin: 0; padding: 0; }
+  .drawer-nav > li { border-bottom: 1px solid rgb(0 0 0 / 0.08); }
+  .drawer-nav summary, .drawer-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 4px; cursor: pointer; list-style: none;
+    font-family: var(--font-display); font-weight: 700; font-size: 1.35rem;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary); text-decoration: none;
+  }
+  .drawer-nav summary::-webkit-details-marker { display: none; }
+  .drawer-nav summary::after { content: '+'; font-size: 1.6rem; color: var(--orange-ink); }
+  .drawer-nav details[open] summary::after { content: '–'; }
+  .drawer-nav details ul { padding: 0 4px 14px; }
+  .drawer-nav details a { display: block; padding: 10px 0; text-decoration: none; font-weight: 500; }
+  .drawer-actions { display: grid; gap: 12px; }
+
+  @media (max-width: 1180px) {
+    .menu, .actions { display: none; }
+    .burger { display: block; }
+  }
+  @media (max-width: 420px) {
+    .brand img { width: 44px; height: 44px; }
+    .w1 { font-size: 1.2rem; }
+    :global(html[lang='zh']) .w1 { font-size: 1.05rem; }
+  }
+</style>

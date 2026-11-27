@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { church, giving } from '../../data/church';
+import { ui, t, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const zh = lang === 'zh';
+const a = church.address;
+const jumps = [
+  { id: 'ways', label: zh ? '奉献方式' : 'Ways to Give' },
+  { id: 'funds', label: zh ? '奉献项目' : 'Funds' },
+  { id: 'faq', label: zh ? '常见问题' : 'FAQ' },
+];
+const faq = [
+  {
+    q: { zh: '可以设定定期奉献吗？', en: 'Can I set up recurring giving?' },
+    a: {
+      zh: '可以。登录 TouchPoint 线上奉献，就可以选择一次性或定期奉献，也可以随时修改。',
+      en: 'Yes. Through TouchPoint online giving you can give once or set up a recurring gift, and change it any time.',
+    },
+  },
+  {
+    q: { zh: '如何查看我的奉献记录？', en: 'How do I see my giving history?' },
+    a: {
+      zh: '登录 TouchPoint 或教会 App，就可以查看奉献记录。',
+      en: 'Sign in to TouchPoint or the church app to see your giving history.',
+    },
+  },
+  {
+    q: { zh: '有其他问题？', en: 'Other questions?' },
+    a: {
+      zh: `请致电 ${church.phone}，或电邮 ${giving.contactEmail}。`,
+      en: `Call ${church.phone} or email ${giving.contactEmail}.`,
+    },
+  },
+];
+---
+
+<Base lang={lang} path="give" title={t(lang, ui.give)}>
+  <PageHero title={t(lang, ui.give)} image="/images/give-hero.jpg" jumps={jumps} jumpLabel={t(lang, ui.onThisPage)}>
+    <p>
+      {zh
+        ? '「各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。」哥林多后书 9:7'
+        : '“Each of you should give what you have decided in your heart to give… for God loves a cheerful giver.” 2 Corinthians 9:7'}
+    </p>
+  </PageHero>
+
+  <section class="section" id="ways">
+    <div class="container">
+      <h2 class="center">{zh ? '奉献方式' : 'Ways to Give'}</h2>
+      <div class="grid grid-2 ways">
+        <div class="card way featured">
+          <p class="eyebrow">{zh ? '信用卡 / ACH' : 'Card or bank (ACH)'}</p>
+          <h3>{zh ? '线上奉献' : 'Give Online'}</h3>
+          <p>{zh ? '透过 TouchPoint 安全地线上奉献，可一次性或定期奉献。' : 'Give securely online through TouchPoint, once or on a recurring schedule.'}</p>
+          <a class="btn" href={church.links.give} target="_blank" rel="noopener">{zh ? '前往线上奉献' : 'Give Online'}</a>
+        </div>
+        <div class="card way">
+          <p class="eyebrow">Zelle</p>
+          <h3>{zh ? 'Zelle 奉献' : 'Give with Zelle'}</h3>
+          <p>{zh ? '在您的银行 App 中，使用 Zelle 转账至：' : 'From your bank’s app, send with Zelle to:'}</p>
+          <p class="big"><code>{giving.zelle}</code></p>
+        </div>
+        <div class="card way">
+          <p class="eyebrow">{zh ? '支票' : 'Check'}</p>
+          <h3>{zh ? '邮寄支票' : 'Mail a Check'}</h3>
+          <p>{zh ? '抬头请写：' : 'Make checks payable to:'} <strong>{giving.checkPayee}</strong></p>
+          <address>{a.street}<br />{a.city}, {a.state} {a.zip}</address>
+        </div>
+        <div class="card way">
+          <p class="eyebrow">{zh ? '捐赠者指定基金' : 'Donor-advised fund'}</p>
+          <h3>{zh ? '透过 DAF 奉献' : 'Give through a DAF'}</h3>
+          <p>
+            {zh
+              ? `请您的基金管理机构（如 ${giving.dafProviders.join('、')} 等）将奉献寄给休斯顿北区华人教会。`
+              : `Ask your fund sponsor (such as ${giving.dafProviders.join(', ')}) to send a grant to New Hope Christian Church.`}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight band-sand" id="funds">
+    <div class="container center">
+      <h2>{zh ? '奉献项目' : 'Funds'}</h2>
+      <ul class="list-clean funds">
+        {giving.funds.map((f) => <li class="display">{t(lang, f)}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container narrow">
+      <h2 class="center">{zh ? '常见问题' : 'FAQ'}</h2>
+      {faq.map((f) => (
+        <details class="faq">
+          <summary>{t(lang, f.q)}</summary>
+          <p>{t(lang, f.a)}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ways { margin-top: 32px; }
+  .way { padding: 32px; }
+  .featured { background: var(--primary); color: var(--white); }
+  .featured h3 { color: var(--white); }
+  .featured .eyebrow { color: var(--sun); }
+  .big code { font-family: inherit; font-size: 1.35rem; font-weight: 700; color: var(--primary); word-break: break-all; }
+  address { font-style: normal; font-weight: 600; }
+  .funds { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px; }
+  .funds li { background: var(--white); color: var(--primary); padding: 14px 28px; border-radius: 999px; font-size: 1.5rem; }
+  .faq { border-bottom: 1px solid rgb(0 0 0 / 0.1); padding: 6px 0; }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; padding: 14px 0; color: var(--primary); }
+  .faq p { margin: 0 0 16px; }
+</style>

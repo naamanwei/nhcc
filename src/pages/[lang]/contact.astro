@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { church } from '../../data/church';
+import { ui, t, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const zh = lang === 'zh';
+const a = church.address;
+---
+
+<Base lang={lang} path="contact" title={t(lang, ui.contact)}>
+  <PageHero title={t(lang, ui.contact)} image="/images/contact-hero.jpg" />
+
+  <section class="section">
+    <div class="container split">
+      <div class="info">
+        <div>
+          <p class="eyebrow">{t(lang, ui.visit)}</p>
+          <p class="big"><a href={a.mapsUrl} target="_blank" rel="noopener">{a.street}<br />{a.city}, {a.state} {a.zip}</a></p>
+        </div>
+        <div>
+          <p class="eyebrow">{t(lang, ui.call)}</p>
+          <p class="big"><a href={`tel:${church.phone.replace(/-/g, '')}`}>{church.phone}</a></p>
+        </div>
+        <div>
+          <p class="eyebrow">{t(lang, ui.email)}</p>
+          <p class="big"><a href={`mailto:${church.email}`}>{church.email}</a></p>
+        </div>
+        <div>
+          <p class="eyebrow">{t(lang, ui.officeHours)}</p>
+          <p class="big">{t(lang, church.officeHours)}</p>
+        </div>
+      </div>
+      <iframe class="map-embed" src={a.embedUrl} title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="min-height:440px"></iframe>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .info { display: grid; gap: 28px; }
+  .big { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 600; color: var(--primary); margin: 0; line-height: 1.35; }
+  .big a { text-decoration: none; }
+  .big a:hover { text-decoration: underline; }
+</style>

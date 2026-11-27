@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { church } from '../data/church';
+import { t, other, href, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  path: string; // page path without the language prefix, '' for home
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { lang, path, title, description, image = '/images/og.jpg' } = Astro.props;
+const siteName = t(lang, church.name);
+const fullTitle = title ? `${title} | ${siteName}` : `${siteName} | ${t(lang, church.tagline)}`;
+const desc = description ?? t(lang, church.welcome).slice(0, 160);
+const canonical = new URL(href(lang, path), Astro.site);
+const alt = new URL(href(other(lang), path), Astro.site);
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang === 'zh' ? 'zh-Hans' : 'en'} href={canonical} />
+    <link rel="alternate" hreflang={other(lang) === 'zh' ? 'zh-Hans' : 'en'} href={alt} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/images/logo-mark.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#2d5b45" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Church',
+      name: church.fullName.en,
+      alternateName: church.name.zh,
+      url: 'https://nhccw.com',
+      telephone: church.phone,
+      email: church.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: church.address.street,
+        addressLocality: church.address.city,
+        addressRegion: church.address.state,
+        postalCode: church.address.zip,
+        addressCountry: 'US',
+      },
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'zh' ? '跳到主要内容' : 'Skip to content'}</a>
+    <Header lang={lang} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { church } from '../../data/church';
+import { t, href, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const zh = lang === 'zh';
+---
+
+<Base lang={lang} path="messages" title={zh ? '讲道信息' : 'Messages'}>
+  <PageHero title={zh ? '讲道信息' : 'Messages'} image="/images/messages-hero.jpg">
+    <p>{zh ? '在神的话语中扎根。' : 'Rooted in God’s Word.'}</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container">
+      <div class="player">
+        <iframe
+          src={church.links.youtubeUploadsEmbed}
+          title={zh ? '最新讲道' : 'Latest message'}
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="center below">
+        <p class="lede">
+          {zh
+            ? '播放器会自动显示最新上传的主日崇拜，点选右上角的列表可以看到更多。'
+            : 'The player always opens on the newest Sunday service. Use the playlist icon in the corner to browse earlier ones.'}
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-red" href={church.links.youtube} target="_blank" rel="noopener">
+            {zh ? '前往 YouTube 频道' : 'Open YouTube Channel'}
+          </a>
+          <a class="btn btn-outline-dark" href={href(lang, 'attend')}>{zh ? '主日崇拜时间' : 'Service Times'}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .player { max-width: 1000px; margin-inline: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 20px 50px rgb(0 0 0 / 0.2); }
+  .player iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .below { margin-top: 32px; }
+</style>

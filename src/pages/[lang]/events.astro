@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EventCards from '../../components/EventCards.astro';
+import { church } from '../../data/church';
+import { ui, t, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const zh = lang === 'zh';
+---
+
+<Base lang={lang} path="events" title={zh ? '活动' : 'Events'}>
+  <PageHero title={zh ? '活动' : 'Events'} image="/images/events-hero.jpg" />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="center">{t(lang, ui.upcoming)}</h2>
+      <EventCards lang={lang} />
+    </div>
+  </section>
+
+  <section class="section tight band-sand">
+    <div class="container narrow center">
+      <h2>{zh ? '最新消息' : 'Stay in the loop'}</h2>
+      <p class="lede">
+        {zh
+          ? '每周的报告事项都在周报里；下载教会 App，可以查看最新活动并报名。'
+          : 'Weekly announcements are in the bulletin. Download the church app to see the latest events and sign up.'}
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-red" href={church.links.bulletin} target="_blank" rel="noopener">{t(lang, ui.readBulletin)}</a>
+        <a class="btn btn-green" href={church.links.touchpoint} target="_blank" rel="noopener">{t(lang, ui.touchpoint)}</a>
+      </div>
+    </div>
+  </section>
+</Base>

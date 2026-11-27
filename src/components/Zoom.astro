@@ -1,0 +1,24 @@
+---
+import type { Zoom } from '../data/church';
+import { ui, t, type Lang } from '../i18n';
+
+interface Props { lang: Lang; zoom: Zoom[] }
+const { lang, zoom } = Astro.props;
+const url = (id: string) => `https://zoom.us/j/${id.replace(/\s/g, '')}`;
+---
+
+<ul class="list-clean zoom-list">
+  {zoom.map((z) => (
+    <li class="zoom">
+      <a href={url(z.id)} target="_blank" rel="noopener">{z.label ? t(lang, z.label) : t(lang, ui.zoom)}</a>
+      <span>ID <code>{z.id}</code></span>
+      <span>{t(lang, ui.passcode)} <code>{z.passcode}</code></span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .zoom-list { display: grid; gap: 8px; justify-items: center; }
+  .zoom { justify-content: center; }
+  .zoom a { font-weight: 700; color: var(--primary); }
+</style>
