@@ -31,10 +31,10 @@ command -v jq   >/dev/null || die "jq is required"
 # Cloudflare API call; token is passed via a header file, not the command line.
 cf() {
   local method="$1" path="$2" body="${3:-}"
-  local args=(-sS -X "$method" "$CF_API$path" -H "Content-Type: application/json"
-              -H @<(printf 'Authorization: Bearer %s\n' "$CF_TOKEN"))
+  local args=(-sS -X "$method" "$CF_API$path" -H "Content-Type: application/json" -K -)
   [[ -n "$body" ]] && args+=(--data "$body")
-  curl "${args[@]}"
+  # Token goes in via stdin (curl config), so it never appears in the process list.
+  printf 'header = "Authorization: Bearer %s"\n' "$CF_TOKEN" | curl "${args[@]}"
 }
 
 # ---------------------------------------------------------------- 1. GitHub CLI

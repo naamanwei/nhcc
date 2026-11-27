@@ -8,19 +8,16 @@ warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }
 die()  { printf '  \033[31m✗\033[0m %s\n' "$*" >&2; exit 1; }
 cf() {
   local method="$1" path="$2" body="${3:-}"
-  local args=(-sS -X "$method" "$CF_API$path" -H "Content-Type: application/json"
-              -H @<(printf 'Authorization: Bearer %s\n' "$CF_TOKEN"))
+  local args=(-sS -X "$method" "$CF_API$path" -H "Content-Type: application/json" -K -)
   [[ -n "$body" ]] && args+=(--data "$body")
-  curl "${args[@]}"
+  # Token goes in via stdin (curl config), so it never appears in the process list.
+  printf 'header = "Authorization: Bearer %s"\n' "$CF_TOKEN" | curl "${args[@]}"
 }
 
 CF_TOKEN="${CF_TOKEN:?CF_TOKEN not set}"
 
 ACCOUNT_ID="${ACCOUNT_ID:?ACCOUNT_ID not set}"
-echo "token length: ${#CF_TOKEN}, account id length: ${#ACCOUNT_ID}"
-echo "account verify: $(cf GET "/accounts/$ACCOUNT_ID/tokens/verify" | jq -c '{success,errors}')"
-echo "user verify: $(cf GET /user/tokens/verify | jq -c '{success,errors}')"
-echo "pages project: $(cf GET "/accounts/$ACCOUNT_ID/pages/projects/$PROJECT_NAME" | jq -c '{success,errors,sub:.result.subdomain}')"
+[[ "$(cf GET "/accounts/$ACCOUNT_ID/tokens/verify" | jq -r .success)" == "true" ]] || [[ "$(cf GET /user/tokens/verify | jq -r .success)" == "true" ]] || die "Cloudflare rejected that token"
 
 PAGES_HOST="$(cf GET "/accounts/$ACCOUNT_ID/pages/projects/$PROJECT_NAME" | jq -r '.result.subdomain // empty')"
 [[ -n "$PAGES_HOST" ]] || die "Couldn't find the $PROJECT_NAME Pages project"
