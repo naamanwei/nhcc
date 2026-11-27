@@ -17,7 +17,10 @@ cf() {
 CF_TOKEN="${CF_TOKEN:?CF_TOKEN not set}"
 
 ACCOUNT_ID="${ACCOUNT_ID:?ACCOUNT_ID not set}"
-[[ "$(cf GET "/accounts/$ACCOUNT_ID/tokens/verify" | jq -r .success)" == "true" ]] || [[ "$(cf GET /user/tokens/verify | jq -r .success)" == "true" ]] || die "Cloudflare rejected that token"
+echo "token length: ${#CF_TOKEN}, account id length: ${#ACCOUNT_ID}"
+echo "account verify: $(cf GET "/accounts/$ACCOUNT_ID/tokens/verify" | jq -c '{success,errors}')"
+echo "user verify: $(cf GET /user/tokens/verify | jq -c '{success,errors}')"
+echo "pages project: $(cf GET "/accounts/$ACCOUNT_ID/pages/projects/$PROJECT_NAME" | jq -c '{success,errors,sub:.result.subdomain}')"
 
 PAGES_HOST="$(cf GET "/accounts/$ACCOUNT_ID/pages/projects/$PROJECT_NAME" | jq -r '.result.subdomain // empty')"
 [[ -n "$PAGES_HOST" ]] || die "Couldn't find the $PROJECT_NAME Pages project"
