@@ -59,7 +59,8 @@ const jumps = [
         <div class="vtext">
           <p class="eyebrow">{t(lang, church.vision.title)}</p>
           <h2 class="display vmain">
-            {t(lang, church.vision.text).split(/(?<=[，,;；])\s*/).map((part) => <span>{part}</span>)}
+            {/* One phrase per line, no line-end punctuation, so both lines center on the same axis. */}
+            {t(lang, church.vision.text).split(/[，,;；]\s*/).filter(Boolean).map((part) => <span>{part}</span>)}
           </h2>
           <p class="vref">{t(lang, church.vision.verse)}</p>
         </div>
@@ -70,7 +71,7 @@ const jumps = [
         ))}
       </ul>
       <div class="legacy">
-        <p class="eyebrow">{zh ? '使命宣言 · 承接母堂西区教会' : 'Our Mission · from our mother church, WHCC'}</p>
+        <p class="eyebrow">{zh ? '使命宣言 · 承接母堂西区教会' : 'Our Mission · Inherited from WHCC'}</p>
         <p class="legacy-mission">{t(lang, church.mission)}</p>
         <p class="heritage"><strong>{t(lang, church.heritage.title)}</strong> · {t(lang, church.heritage.text)}</p>
       </div>
