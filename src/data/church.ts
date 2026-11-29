@@ -480,10 +480,31 @@ export const history: { year: string; text: L }[] = [
     },
   },
   {
+    year: '2021',
+    text: {
+      zh: '祝华达牧师完成北区教会的植堂使命，正式荣退。魏弘维传道承接牧养使命，在新冠疫情期间与各小组一同领受「主里扎根，爱里兴旺」的异象，带领中文部在挑战中扎根成长。',
+      en: 'Having completed his church-planting mission at NHCC, Pastor Chu retired. Preacher Naaman Wei took up the work of shepherding. During the COVID-19 pandemic he and the small groups received the vision “Rooted in Christ, Thriving in Love” together, and he led the Chinese congregation to put down roots and grow through the challenges.',
+    },
+  },
+  {
+    year: '2023',
+    text: {
+      zh: '12月，北区教会透过加速还款计划，提前三年半还清所有贷款，成为无债务教会，见证神一路的信实、恩典与供应。',
+      en: 'In December, through an accelerated repayment plan, NHCC paid off all its loans three and a half years early and became debt-free, a testimony to God’s faithfulness, grace and provision all along the way.',
+    },
+  },
+  {
+    year: '2024',
+    text: {
+      zh: '6月1日，在六位牧师的按手与祝福下，魏弘维传道正式被按立为牧师，继续承担牧养群羊、传扬福音的使命。',
+      en: 'On June 1, with the laying on of hands and blessing of six pastors, Naaman Wei was ordained as a pastor, continuing his calling to shepherd the flock and proclaim the gospel.',
+    },
+  },
+  {
     year: '2026',
     text: {
-      zh: '何松坤牧师加入牧会，教会以「主里扎根，爱里兴旺」迈向 2026–2030 异象。',
-      en: 'Pastor Stephen Ho joined, and the church stepped into its 2026–2030 vision: Rooted in Christ, Thriving in Love.',
+      zh: '1月1日，何松坤牧师正式就任主任牧师，带领中英文堂在基督里同心建造、携手成长，共同迈向教会使命的新篇章。',
+      en: 'On January 1, Pastor Stephen Ho took office as Senior Pastor, leading the Chinese and English congregations to build together in Christ, grow side by side, and step into a new chapter of the church’s mission.',
     },
   },
 ];
