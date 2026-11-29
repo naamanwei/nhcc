@@ -11,7 +11,7 @@ export const church = {
   founded: { zh: '2012年4月8日', en: 'April 8, 2012' } as L,
   tagline: {
     zh: '主里扎根，爱里兴旺',
-    en: 'Rooted in Christ, Thriving in Love',
+    en: 'Rooted in Christ; Thriving in Love',
   } as L,
   welcome: {
     zh: '休斯顿北区华人教会成立于2012年4月8日，宗旨是爱神、爱人，服事 The Woodlands 及休斯顿北区的华人群体。我们的成员来自 The Woodlands、Spring、Huntsville、Tomball 等地的家庭与个人。不论您是基督徒还是慕道朋友，我们都诚挚地欢迎您和我们一起来敬拜真神。',
@@ -23,8 +23,8 @@ export const church = {
     en: 'To proclaim hope and share grace for life transformation in Christ.',
   } as L,
   vision: {
-    title: { zh: '2026–2030 异象', en: '2026–2030 Vision' } as L,
-    text: { zh: '主里扎根，爱里兴旺', en: 'Rooted in Christ, Thriving in Love' } as L,
+    title: { zh: '2021–2030 异象', en: '2021–2030 Vision' } as L,
+    text: { zh: '主里扎根，爱里兴旺', en: 'Rooted in Christ; Thriving in Love' } as L,
     verse: { zh: '以弗所书 3:17', en: 'Ephesians 3:17' } as L,
     goals: [
       { zh: '建立属灵生命', en: 'Build up spiritual life' },
@@ -389,54 +389,62 @@ export const giving = {
   dafProviders: ['Fidelity', 'Bank of America', 'Wells Fargo', 'T. Rowe Price'],
 };
 
+// Statement of faith, word for word as approved by the church. Do not paraphrase.
 export const beliefs: { title: L; body: L }[] = [
   {
     title: { zh: '三位一体的神', en: 'The Triune God' },
     body: {
-      zh: '我们相信独一的真神，永远以圣父、圣子、圣灵三位一体存在。',
-      en: 'We believe in one true God, eternally existing as Father, Son and Holy Spirit.',
+      zh: '独一全能的神，天地万物和人类的创造主，乃是自有永有的圣父、圣子、圣灵三位一体。',
+      en: 'One God, Creator of the universe, eternally existent in three persons: Father, Son, and Holy Spirit.',
     },
   },
   {
     title: { zh: '耶稣基督', en: 'Jesus Christ' },
     body: {
-      zh: '我们相信耶稣基督道成肉身，由童贞女所生，为我们的罪受死、复活、升天，并将再来。',
-      en: 'We believe Jesus Christ became flesh, was born of a virgin, died for our sins, rose again, ascended to heaven, and will return.',
+      zh: '耶稣基督是神的独生子，道成肉身，神人二性在一位格里，从圣灵感孕，为童贞女马利亚所生。衪被钉死于十字架上，流血为人赎罪，复活、升天成为神与人之间的中保。',
+      en: 'Jesus Christ is the only begotten Son of God, God and Man in one person, born of the Virgin Mary, the Word incarnate. He died on the cross to atone for the sins of man. He resurrected and ascended to be the mediator between God and man.',
     },
   },
   {
     title: { zh: '圣灵', en: 'The Holy Spirit' },
     body: {
-      zh: '我们相信圣灵是保惠师，使人重生，并内住在信徒心中。',
-      en: 'We believe the Holy Spirit is the Comforter who gives new birth and lives in every believer.',
+      zh: '圣灵是所有信徒的保惠师。衪感动世人知罪悔改，永与信徒同住，引导信徒明白真理得胜成圣。',
+      en: 'The Holy Spirit is the Comforter to believers. He convicts people of sin, brings repentance, indwells in believers forever, leads people into truth, and sanctifies the believer.',
     },
   },
   {
     title: { zh: '圣经', en: 'The Bible' },
     body: {
-      zh: '我们相信新旧约圣经六十六卷都是神所默示，无谬误，是信仰与生活的最高准则。',
-      en: 'We believe the 66 books of the Bible are inspired by God and without error, the final authority for faith and life.',
+      zh: '圣经全部六十六卷是写成之神的话语，都是神所默示的，完全无误，永不改变，为基督徒信仰及生活之唯一准则。',
+      en: 'The 66 books of the Bible are the Word of God. They are inspired, inerrant, authoritative, and the sole standard for Christian doctrine and living.',
     },
   },
   {
     title: { zh: '救恩', en: 'Salvation' },
     body: {
-      zh: '我们相信人按神的形像被造，却因罪堕落；唯有藉着圣灵重生、信靠基督，才能得救。',
-      en: 'We believe people are made in God’s image but fallen in sin, and are saved only through new birth by the Spirit and faith in Christ.',
+      zh: '人是神照衪自己形像造的。因罪以致败坏，必须藉圣灵重生并信靠耶稣基督，罪得赦免，方能得着永恒的救恩。',
+      en: 'God created man in His image. Man has fallen into depravity because of sin. Man can only be saved from his sin and enter the kingdom of God through faith in Christ.',
     },
   },
   {
     title: { zh: '婚姻', en: 'Marriage' },
     body: {
-      zh: '我们相信婚姻是神所设立，一男一女终身的盟约。',
-      en: 'We believe marriage is ordained by God as a lifelong covenant between one man and one woman.',
+      zh: '婚姻是神在创造人类时所设立的，一男一女、一夫一妻、一生一世、为了成就人的祝福和神的荣耀。',
+      en: 'Marriage is instituted by God from the creation of humanity as the life-long union of one man with one woman for the blessing of people and the glory of God.',
     },
   },
   {
-    title: { zh: '教会与末世', en: 'The Church & the Last Things' },
+    title: { zh: '教会', en: 'The Church' },
     body: {
-      zh: '我们相信教会是基督的身体；基督再来时，信者得永生，不信者受永刑。',
-      en: 'We believe the church is the body of Christ, and that at His return believers will receive eternal life and unbelievers eternal punishment.',
+      zh: '教会是基督的身体，包括所有重生得救的信徒。基督是教会的元首。教会是神的家，为要遵行神的旨意，完成神所赐的使命来荣耀祂。',
+      en: 'The Church is the body of Christ and consists of all born-again Christians. Christ is the Head of His Church, the household of God.',
+    },
+  },
+  {
+    title: { zh: '基督再来', en: 'Christ’s Return' },
+    body: {
+      zh: '耶稣基督必再来建立永世的国度，将来世人都必复活，信衪进入永生，不信的人进入永刑。',
+      en: 'Jesus Christ will return to establish His eternal kingdom. All people will rise and be judged: the believers into eternal life and the nonbelievers into eternal damnation.',
     },
   },
 ];
@@ -483,7 +491,7 @@ export const history: { year: string; text: L }[] = [
     year: '2021',
     text: {
       zh: '祝华达牧师完成北区教会的植堂使命，正式荣退。魏弘维传道承接牧养使命，在新冠疫情期间与各小组一同领受「主里扎根，爱里兴旺」的异象，带领中文部在挑战中扎根成长。',
-      en: 'Having completed his church-planting mission at NHCC, Pastor Chu retired. Minister Naaman took up the work of shepherding. During the COVID-19 pandemic he and the small groups received the vision “Rooted in Christ, Thriving in Love” together, and he led the Chinese congregation to put down roots and grow through the challenges.',
+      en: 'Having completed his church-planting mission at NHCC, Pastor Chu retired. Minister Naaman took up the work of shepherding. During the COVID-19 pandemic he and the small groups received the vision “Rooted in Christ; Thriving in Love” together, and he led the Chinese congregation to put down roots and grow through the challenges.',
     },
   },
   {

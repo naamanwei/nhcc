@@ -10,7 +10,7 @@ const lang = Astro.params.lang as Lang;
 const zh = lang === 'zh';
 const jumps = [
   { id: 'story', label: zh ? '我们的故事' : 'Our Story' },
-  { id: 'vision', label: zh ? '使命与异象' : 'Mission & Vision' },
+  { id: 'vision', label: zh ? '异象与使命' : 'Vision & Mission' },
   { id: 'beliefs', label: zh ? '我们的信仰' : 'What We Believe' },
 ];
 ---
@@ -54,21 +54,14 @@ const jumps = [
 
   <section class="section band-orange vision" id="vision">
     <div class="container">
-      <div class="split">
-        <div>
-          <p class="eyebrow">{zh ? '使命宣言' : 'Our Mission'}</p>
-          <h2>{t(lang, church.mission)}</h2>
-          <p class="heritage"><strong>{t(lang, church.heritage.title)}</strong> · {t(lang, church.heritage.text)}</p>
-        </div>
-        <div class="vision-box">
-          <Brush variant="circle" color="var(--sun)" class="vring" seed={12} />
-          <div class="vtext">
-            <p class="eyebrow">{t(lang, church.vision.title)}</p>
-            <p class="display vmain">
-              {t(lang, church.vision.text).split(/(?<=[，,])\s*/).map((part) => <span>{part}</span>)}
-            </p>
-            <p class="vref">{t(lang, church.vision.verse)}</p>
-          </div>
+      <div class="vision-box">
+        <Brush variant="circle" color="var(--sun)" class="vring" seed={12} />
+        <div class="vtext">
+          <p class="eyebrow">{t(lang, church.vision.title)}</p>
+          <h2 class="display vmain">
+            {t(lang, church.vision.text).split(/(?<=[，,;；])\s*/).map((part) => <span>{part}</span>)}
+          </h2>
+          <p class="vref">{t(lang, church.vision.verse)}</p>
         </div>
       </div>
       <ul class="goals grid grid-3">
@@ -76,6 +69,11 @@ const jumps = [
           <li><span class="num display">0{i + 1}</span>{t(lang, g)}</li>
         ))}
       </ul>
+      <div class="legacy">
+        <p class="eyebrow">{zh ? '使命宣言 · 承接母堂西区教会' : 'Our Mission · from our mother church, WHCC'}</p>
+        <p class="legacy-mission">{t(lang, church.mission)}</p>
+        <p class="heritage"><strong>{t(lang, church.heritage.title)}</strong> · {t(lang, church.heritage.text)}</p>
+      </div>
     </div>
   </section>
 
@@ -85,7 +83,7 @@ const jumps = [
         <p class="eyebrow">{zh ? '信仰告白' : 'Statement of Faith'}</p>
         <h2>{zh ? '我们的信仰' : 'What We Believe'}</h2>
       </div>
-      <div class="grid grid-3 beliefs">
+      <div class="grid grid-4 beliefs">
         {beliefs.map((b) => (
           <div class="card">
             <h3>{t(lang, b.title)}</h3>
@@ -100,16 +98,20 @@ const jumps = [
 <style>
   .story-fig { margin: 0; }
   .story-fig figcaption { font-size: 0.9rem; color: var(--ink-soft); margin-top: 8px; text-align: center; }
-  .timeline { list-style: none; margin: 32px 0; padding: 0; position: relative; }
-  .timeline::before { content: ''; position: absolute; left: 6px; top: 14px; bottom: 14px; width: 3px; background: var(--sun); border-radius: 3px; }
-  .timeline li { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: baseline; padding: 10px 0 10px 32px; }
-  .timeline li::before { content: ''; position: absolute; left: 1px; top: 20px; width: 13px; height: 13px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px var(--band); }
-  .year { font-size: 1.5rem; color: var(--primary); }
-  .timeline p { margin: 0; }
+  /* Year and first line of text share one row height, so the dot, the year and
+     the text all center on the same line. The connector runs dot center to dot center. */
+  .timeline { --row: 1.75rem; --pad: 10px; --dot: 13px; list-style: none; margin: 32px 0; padding: 0; }
+  .timeline li { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; padding: var(--pad) 0 var(--pad) 32px; }
+  .timeline li::before { content: ''; position: absolute; z-index: 1; left: 1px; top: calc(var(--pad) + (var(--row) - var(--dot)) / 2); width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px var(--band); }
+  .timeline li:not(:last-child)::after { content: ''; position: absolute; left: 6px; top: calc(var(--pad) + var(--row) / 2); height: 100%; width: 3px; background: var(--sun); }
+  /* Barlow Condensed digits sit ~1px low in their line box; lift them onto the dot's center. */
+  .year { font-size: 1.5rem; line-height: var(--row); color: var(--primary); position: relative; top: -1px; }
+  .timeline p { margin: 0; line-height: var(--row); }
   .small { font-size: 0.95rem; color: var(--ink-soft); }
 
-  .vision h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-  .heritage { font-weight: 500; opacity: 0.95; }
+  .legacy { max-width: 760px; margin: 56px auto 0; padding-top: 32px; border-top: 1px solid rgb(255 255 255 / 0.3); text-align: center; }
+  .legacy-mission { font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-weight: 600; margin: 0 0 12px; }
+  .heritage { font-weight: 500; opacity: 0.9; margin: 0; }
   .vision-box { position: relative; aspect-ratio: 1; max-width: 420px; width: 100%; margin-inline: auto; display: grid; place-items: center; }
   .vision-box :global(.vring) { position: absolute; inset: 0; width: 100%; height: 100%; }
   .vtext { position: relative; text-align: center; padding: 0 16%; }
