@@ -37,9 +37,11 @@ npm run dev      # http://localhost:4321
 npm run build    # writes dist/
 ```
 
-## First-time setup
+## First-time setup (already done, don't run it again)
 
-Required GitHub repo secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+> **Setup for nhccw.com is finished.** If you're just copying or editing this site,
+> skip this section: you only need **Local preview** above.
 
-Run `./setup.sh` once. It saves your Cloudflare token as a GitHub secret,
-runs the first deploy, and connects your custom domain.
+For reference, deploying needs two GitHub repo secrets: `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID`. `./setup.sh` saved them, ran the first deploy, and connected the
+custom domain. Run it only when moving the site to a new Cloudflare account or a new repo.
