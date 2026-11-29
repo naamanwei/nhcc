@@ -31,7 +31,7 @@ const jumps = [
             <div>
               <h3>{zh ? p.name : p.en}<span class="alt">{zh ? p.en : p.name}</span></h3>
               <p class="role">{t(lang, p.role)}</p>
-              {p.bio && <p class="bio">{t(lang, p.bio)}</p>}
+              {p.bio && t(lang, p.bio).split('\n\n').map((para) => <p class="bio">{para}</p>)}
               {p.email && <a class="mail" href={`mailto:${p.email}`}>{p.email}</a>}
             </div>
           </article>

@@ -132,8 +132,8 @@ export const staff: Person[] = [
     email: 'naaman@nhcclife.org',
     photo: '/images/staff-naaman-wei.jpg',
     bio: {
-      zh: '魏弘维成长于台湾台北，1996年赴美研读商学硕士时信主。毕业后在中国华东、华南及美国两地工作，负责公司供应链业务。他与妻子林宛瑜育有一子一女，2020年于正道福音神学院道学硕士毕业。他享受真诚的对话，并期望能把神学知识应用到实际生活中。',
-      en: 'Naaman Wei was born and raised in Taipei, Taiwan, and became a Christian while pursuing an MBA at the University of Houston. He then worked in supply chain for international companies in China and the US. He is married to Emily Lin and they have two children, Caroline and Nathan. He earned his Master of Divinity from Logos Evangelical Seminary in 2020. He enjoys hearty conversations and applying Biblical principles to daily life.',
+      zh: '魏弘维牧师成长于台湾台北，1996年赴美攻读商学硕士期间信主。2017年回应神的呼召，辞去工作投入全职事奉，2018年起在北区教会服事，2020年获正道福音神学院道学硕士学位。他与妻子林宛瑜育有一子一女。\n\n魏牧师盼望透过扎实的圣经教导与真诚的生命对话，帮助信徒将福音信仰融入家庭、职场与日常生活，在基督里不断更新生命，并活出神国度的呼召。',
+      en: 'Pastor Naaman Wei grew up in Taipei, Taiwan, and came to faith in 1996 while pursuing an MBA in the United States. In 2017 he answered God’s call, left his career for full-time ministry, and has served at NHCC since 2018. He earned his Master of Divinity from Logos Evangelical Seminary in 2020. He and his wife, Emily Lin, have a son and a daughter.\n\nPastor Wei hopes that through solid Bible teaching and honest conversations about life, believers will weave their faith in the gospel into their families, their work and their everyday lives, be continually renewed in Christ, and live out the calling of God’s kingdom.',
     },
   },
   {
