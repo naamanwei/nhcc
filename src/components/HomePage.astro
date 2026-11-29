@@ -60,7 +60,7 @@ const paths = [
     <div class="container hero-inner">
       <p class="hero-kicker">{t(lang, ui.welcomeTo)}</p>
       <h1 class="display">{t(lang, church.name)}</h1>
-      <p class="hero-tag">{t(lang, church.tagline)}</p>
+      <p class="hero-tag">{lang === 'zh' ? t(lang, church.tagline).replace('，', ' ') : t(lang, church.tagline)}</p>
     </div>
   </section>
 
