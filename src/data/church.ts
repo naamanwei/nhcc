@@ -483,7 +483,7 @@ export const history: { year: string; text: L }[] = [
     year: '2021',
     text: {
       zh: '祝华达牧师完成北区教会的植堂使命，正式荣退。魏弘维传道承接牧养使命，在新冠疫情期间与各小组一同领受「主里扎根，爱里兴旺」的异象，带领中文部在挑战中扎根成长。',
-      en: 'Having completed his church-planting mission at NHCC, Pastor Chu retired. Minister Naaman took up the work of shepherding. During the COVID-19 pandemic he and the small groups received the vision “Rooted in Christ, Thriving in Love” together, and he led the Chinese congregation to put down roots and grow through the challenges.',
+      en: 'Having completed his church-planting mission at NHCC, Pastor Chu retired. Pastor Naaman took up the work of shepherding. During the COVID-19 pandemic he and the small groups received the vision “Rooted in Christ, Thriving in Love” together, and he led the Chinese congregation to put down roots and grow through the challenges.',
     },
   },
   {
