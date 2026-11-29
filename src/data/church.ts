@@ -139,7 +139,7 @@ export const staff: Person[] = [
   {
     name: '黄丽丝',
     en: 'Lie Sie Oei',
-    role: { zh: '学生主任', en: 'Student Director' },
+    role: { zh: '儿童主任', en: 'Children’s Director' },
     email: 'liesie@nhcclife.org',
     photo: '/images/staff-lie-sie-oei.jpg',
     bio: {
@@ -213,7 +213,7 @@ export const ministries: Ministry[] = [
           zh: 'First Step（三岁以下）、学前至幼稚园、一至六年级。儿童主日学从上午9:30到12:30，与华语和英语崇拜同时进行。',
           en: 'First Step (under 3), Preschool–Kindergarten, and 1st–6th grade. Kids Sunday school runs 9:30 AM–12:30 PM, covering both the Chinese and English services.',
         },
-        contact: { name: { zh: '黄丽丝 学生主任', en: 'Lie Sie Oei, Student Director' }, email: 'liesie@nhcclife.org' },
+        contact: { name: { zh: '黄丽丝 儿童主任', en: 'Lie Sie Oei, Children’s Director' }, email: 'liesie@nhcclife.org' },
       },
     ],
   },
@@ -261,8 +261,8 @@ export const ministries: Ministry[] = [
       {
         title: { zh: '新生命学苑（成人主日学）', en: 'Adult Sunday School' },
         schedule: [
-          { zh: '主日 9:30–10:45 英文成人主日学', en: 'Sundays 9:30–10:45 AM English Bible Study' },
-          { zh: '主日 11:15–12:30 中文成人主日学', en: 'Sundays 11:15 AM–12:30 PM Chinese Sunday School' },
+          { zh: '主日 9:30–10:40 英文成人主日学（201教室）', en: 'Sundays 9:30–10:40 AM English Bible Study (Room 201)' },
+          { zh: '主日 11:15–12:25 中文成人主日学（新生命学苑）', en: 'Sundays 11:15 AM–12:25 PM Chinese Sunday School' },
         ],
         contact: { name: { zh: '刘法刚 执事', en: 'Louis Liu, Deacon' } },
       },
@@ -288,32 +288,31 @@ export const ministries: Ministry[] = [
     blocks: [
       {
         title: { zh: '婚姻与长青聚会', en: 'Marriage & Seniors gathering' },
-        schedule: [{ zh: '每周四 上午 10:00–12:00（教会）', en: 'Thursdays 10 AM–12 PM at church' }],
+        schedule: [{ zh: '每周四 上午 10:00–下午 1:00（教会）', en: 'Thursdays 10 AM–1 PM at church' }],
         contact: { name: { zh: '王晓龙 执事', en: 'Xiaolong Wang, Deacon' } },
       },
     ],
   },
 ];
 
+// Matches the small group list in the Chinese bulletin (周报), by area, with leaders' names.
+// English ministry has no small groups; it gathers as the Koinonia fellowship instead.
 export const smallGroups = {
   contact: { zh: '单志平 执事', en: 'Zhiping Shan, Deacon' } as L,
-  groups: [
-    { name: 'Jars of Clay', leaders: 'Bart & Wendy', lang: 'en' },
-    { name: 'Alpha', leaders: 'Abel & Isabel', lang: 'en' },
-    { name: 'Peacemakers 国际家庭小组', leaders: 'Don & Nancy', lang: 'en' },
-    { name: 'Conroe / Huntsville', leaders: '邓福真', lang: 'zh' },
-    { name: '新生命', leaders: '杨博淳', lang: 'zh' },
-    { name: '奶与蜜', leaders: '余开异', lang: 'zh' },
-    { name: '溪水边', leaders: '王晓龙', lang: 'zh' },
-    { name: '知行', leaders: '刘法刚', lang: 'zh' },
-    { name: '合一', leaders: '单志平', lang: 'zh' },
-    { name: '归真', leaders: '陈少辉', lang: 'zh' },
-    { name: '春城一组', leaders: '纪辉', lang: 'zh' },
-    { name: '春城二组', leaders: '徐啧良', lang: 'zh' },
-    { name: '春城三组', leaders: '丁巍', lang: 'zh' },
-    { name: '林城一组', leaders: '毕维麟', lang: 'zh' },
-    { name: '同心', leaders: '魏兆安', lang: 'zh' },
+  when: { zh: '周五或周六', en: 'Fridays or Saturdays' } as L,
+  areas: [
+    { name: { zh: 'Spring 小组', en: 'Spring' } as L, leaders: ['纪辉', '徐啧良', '蒋立新'] },
+    {
+      name: { zh: 'The Woodlands 小组', en: 'The Woodlands' } as L,
+      leaders: ['范萌', '魏兆安', '陈绍辉', '单志平', '刘法刚', '王晓龙', '余开异', '倪超'],
+    },
+    { name: { zh: 'Conroe/Huntsville 小组', en: 'Conroe / Huntsville' } as L, leaders: ['邓福真'] },
   ],
+  english: {
+    name: 'Koinonia',
+    when: { zh: '每月两次 周六 在教会', en: 'Twice a month on Saturdays at church' } as L,
+    contact: { name: { zh: '李建成', en: 'Kean Seng Lee' } as L, email: 'keanseng@nhcclife.org' },
+  },
 };
 
 export const outreach = {
@@ -354,6 +353,12 @@ export const care = {
 export type ChurchEvent = { date: string; endDate?: string; time?: L; title: L; body?: L; image?: string; link?: string };
 
 export const events: ChurchEvent[] = [
+  {
+    date: '2026-12-05',
+    title: { zh: 'Koinonia 英文团契', en: 'Koinonia Fellowship' },
+    body: { zh: '在教会聚会，欢迎大家参加！', en: 'Meeting at church. All are welcome!' },
+    image: '/images/group.jpg',
+  },
   {
     date: '2026-12-09',
     time: { zh: '晚上 7:30–8:30 · Zoom', en: '7:30–8:30 PM · Zoom' },

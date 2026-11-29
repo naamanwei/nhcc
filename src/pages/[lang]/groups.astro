@@ -7,8 +7,7 @@ import { t, langPaths, type Lang } from '../../i18n';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const zh = lang === 'zh';
-const english = smallGroups.groups.filter((g) => g.lang === 'en');
-const chinese = smallGroups.groups.filter((g) => g.lang === 'zh');
+const ko = smallGroups.english;
 const mail = `mailto:${church.email}?subject=${encodeURIComponent(zh ? '我想加入小组' : 'Joining a small group')}`;
 ---
 
@@ -26,15 +25,27 @@ const mail = `mailto:${church.email}?subject=${encodeURIComponent(zh ? '我想�
       <div class="grid grid-2 cols">
         <div>
           <h2>{zh ? '中文小组' : 'Chinese-speaking Groups'}</h2>
+          <p class="small">{zh ? `${t(lang, smallGroups.when)}聚会` : `Meeting on ${t(lang, smallGroups.when)}`}</p>
           <ul class="list-clean groups">
-            {chinese.map((g) => <li><strong>{g.name}</strong><span>{g.leaders}</span></li>)}
+            {smallGroups.areas.map((a) => (
+              <li>
+                <strong>{t(lang, a.name)}{zh ? '' : ' groups'}<em>{zh ? `（${a.leaders.length}）` : ` (${a.leaders.length})`}</em></strong>
+                <span>{a.leaders.join(' · ')}</span>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
-          <h2>{zh ? '英文小组' : 'English-speaking Groups'}</h2>
+          <h2>{zh ? '英文团契' : 'English Fellowship'}</h2>
           <ul class="list-clean groups">
-            {english.map((g) => <li><strong>{g.name}</strong><span>{g.leaders}</span></li>)}
+            <li>
+              <strong>{ko.name}</strong>
+              <span>{t(lang, ko.when)}</span>
+            </li>
           </ul>
+          <p class="small">
+            {zh ? '联络人：' : 'Contact: '}{t(lang, ko.contact.name)} · <a href={`mailto:${ko.contact.email}`}>{ko.contact.email}</a>
+          </p>
           <div class="card join">
             <h3>{zh ? '想加入小组？' : 'Ready to join?'}</h3>
             <p>
@@ -55,7 +66,8 @@ const mail = `mailto:${church.email}?subject=${encodeURIComponent(zh ? '我想�
   .cols { align-items: start; gap: 48px; }
   .groups { margin: 20px 0 32px; }
   .groups li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 4px; border-bottom: 1px solid rgb(0 0 0 / 0.08); }
-  .groups strong { color: var(--primary); font-weight: 700; }
+  .groups strong { color: var(--primary); font-weight: 700; white-space: nowrap; }
+  .groups em { font-style: normal; font-weight: 400; color: var(--ink-soft); }
   .groups span { color: var(--ink-soft); text-align: right; }
   .join { background: var(--sand); box-shadow: none; }
   .small { font-size: 0.95rem; color: var(--ink-soft); }
