@@ -531,14 +531,14 @@ export const history: { year: string; text: L }[] = [
     year: '2003',
     text: {
       zh: '张志民和许多青夫妇在春城（Spring）设立了北区的第一个小组。',
-      en: 'A couple started the first small group in North Houston, in Spring.',
+      en: 'John and Sophia started the first small group in North Houston, in Spring.',
     },
   },
   {
     year: '2005',
     text: {
-      zh: '在休斯顿西区中国教会（WHCC）汪永龙夫妇带领下，从 Spring 张志民小组分出部分组员，在赖弟兄夫妇家成立了 The Woodlands 第一个小组。',
-      en: 'Under the leadership of a couple from West Houston Chinese Church (WHCC), members of a Spring small group started the first small group in The Woodlands.',
+      zh: '在休斯顿西区中国教会（WHCC）汪永龙夫妇带领下，从 Spring 张志民小组分出部分组员，在赖天杰夫妇家成立了 The Woodlands 第一个小组。',
+      en: 'Under the leadership of a couple from West Houston Chinese Church (WHCC), members of John and Sophia’s small group in Spring started the first small group in The Woodlands, at the home of Jack Lai and his wife.',
     },
   },
   {
