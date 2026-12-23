@@ -590,14 +590,14 @@ export const history: { year: string; text: L }[] = [
   {
     year: '2024',
     text: {
-      zh: '6月1日，在六位牧师的按手与祝福下，魏弘维传道正式被按立为牧师，继续承担牧养群羊、传扬福音的使命。',
+      zh: '6月1日，在六位牧师的按手与祝福下，魏弘维传道被按立为牧师，继续承担牧养群羊、传扬福音的使命。',
       en: 'On June 1, with the laying on of hands and blessing of six pastors, Minister Naaman was ordained as a pastor, continuing his calling to shepherd the flock and proclaim the gospel.',
     },
   },
   {
     year: '2026',
     text: {
-      zh: '1月1日，何松坤牧师正式就任主任牧师，带领中英文堂在基督里同心建造、携手成长，共同迈向教会使命的新篇章。',
+      zh: '1月1日，何松坤牧师就任主任牧师，带领中英文堂在基督里同心建造、携手成长，共同迈向教会使命的新篇章。',
       en: 'On January 1, Pastor Stephen Ho took office as Senior Pastor, leading the Chinese and English congregations to build together in Christ, grow side by side, and step into a new chapter of the church’s mission.',
     },
   },
