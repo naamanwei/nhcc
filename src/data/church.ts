@@ -569,8 +569,8 @@ export const history: { year: string; text: L }[] = [
   {
     year: '2019',
     text: {
-      zh: '9月22日，北区教会正式成为独立教会。',
-      en: 'On September 22, NHCC officially became an independent church.',
+      zh: '9月22日，北区教会成为财务与会务完全自治的独立教会。',
+      en: 'On September 22, NHCC became an independent church, fully self-governing in its finances and church affairs.',
     },
   },
   {
