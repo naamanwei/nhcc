@@ -565,6 +565,20 @@ export const history: { year: string; text: L }[] = [
     },
   },
   {
+    year: '2015',
+    text: {
+      zh: '6月1日，神带领我们进入了环境优美的 7575 Alden Bridge 场地，更为我们预备了教会领袖和教牧同工。',
+      en: 'On June 1, God led us to our home at 7575 Alden Bridge, in its beautiful surroundings, and prepared church leaders and pastoral staff for us as well.',
+    },
+  },
+  {
+    year: '2019',
+    text: {
+      zh: '9月22日，北区教会正式成为独立教会。',
+      en: 'On September 22, NHCC officially became an independent church.',
+    },
+  },
+  {
     year: '2021',
     text: {
       zh: '祝华达牧师完成北区教会的植堂使命，正式荣退。魏弘维传道承接牧养使命，在新冠疫情期间与各小组一同领受「主里扎根，爱里兴旺」的异象，带领中文部在挑战中扎根成长。',
