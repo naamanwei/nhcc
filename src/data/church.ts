@@ -279,7 +279,7 @@ export const ministries: Ministry[] = [
   {
     slug: 'marriage-family',
     name: { zh: '婚姻与家庭', en: 'Marriage & Family' },
-    eyebrow: { zh: '夫妻 · 长青', en: 'Couples · Seniors' },
+    eyebrow: { zh: '夫妻 · 长辈', en: 'Couples · Seniors' },
     intro: {
       zh: '关怀夫妻与长辈，建立以基督为中心的家庭。',
       en: 'Caring for couples and seniors, and building Christ-centered homes.',
@@ -287,8 +287,8 @@ export const ministries: Ministry[] = [
     image: '/images/family.jpg',
     blocks: [
       {
-        title: { zh: '婚姻与长青聚会', en: 'Marriage & Seniors gathering' },
-        schedule: [{ zh: '每周四 上午 10:00–下午 1:00（教会）', en: 'Thursdays 10 AM–1 PM at church' }],
+        title: { zh: '青松团契', en: 'Seniors Fellowship' },
+        schedule: [{ zh: '每月第一周的周四 上午 10:00（教会）', en: 'Thursday of the first week of each month, 10 AM at church' }],
         contact: { name: { zh: '王晓龙 执事', en: 'Xiaolong Wang, Deacon' } },
       },
     ],
@@ -349,22 +349,100 @@ export const care = {
   },
 };
 
-// One-off dated events. Past events hide themselves automatically.
-export type ChurchEvent = { date: string; endDate?: string; time?: L; title: L; body?: L; image?: string; link?: string };
+// Dated events, from the weekly bulletins. Past events hide themselves automatically (Houston time).
+// - endDate: last day of an event that runs for several days or weeks.
+// - openEnded: a program with no announced end; it stays up until removed here.
+// Once a multi-day or open-ended event has started, its card says "Ongoing" and moves behind upcoming ones.
+export type ChurchEvent = {
+  date: string; endDate?: string; openEnded?: boolean;
+  time?: L; title: L; body?: L; image?: string; link?: string; linkLabel?: L;
+};
 
 export const events: ChurchEvent[] = [
   {
-    date: '2026-12-05',
-    title: { zh: 'Koinonia 英文团契', en: 'Koinonia Fellowship' },
-    body: { zh: '在教会聚会，欢迎大家参加！', en: 'Meeting at church. All are welcome!' },
-    image: '/images/group.jpg',
+    date: '2026-12-06',
+    endDate: '2027-02-28',
+    time: { zh: '主日 上午 11:15–12:25 · 至2月28日', en: 'Sundays 11:15 AM–12:25 PM · through Feb 28' },
+    title: { zh: '冬季新生命学苑', en: 'Winter Chinese Sunday School' },
+    body: {
+      zh: '每日研经释义（200教室）、以西结书（201教室）、ReEngage 夫妻课程（牧师办公室）。',
+      en: 'Classes in Chinese: Daily Bible Study (Room 200), Ezekiel (Room 201), and ReEngage for married couples (Pastor’s office).',
+    },
+    image: '/images/groups-hero.jpg',
+    link: 'https://forms.gle/M82tVX7TGxQPSWd18',
+    linkLabel: { zh: '报名', en: 'Sign Up' },
   },
   {
-    date: '2026-12-09',
-    time: { zh: '晚上 7:30–8:30 · Zoom', en: '7:30–8:30 PM · Zoom' },
-    title: { zh: '教会扩展祷告会', en: 'Church Expansion Prayer Meeting' },
-    body: { zh: 'Zoom 879 4185 5655 / 密码 hope', en: 'Zoom 879 4185 5655 / passcode hope' },
+    date: '2027-01-01',
+    time: { zh: '周五 晚上 6:00–9:00 · 200教室', en: 'Friday 6:00–9:00 PM · Room 200' },
+    title: { zh: '英文堂 2027 禁食祷告会', en: 'English Congregation 2027 Fast and Prayer' },
+    body: {
+      zh: '晚上6:00一同结束禁食，随后一起祷告，寻求神在2027年的引导与祝福。',
+      en: 'We break our fast together at 6:00 PM, then pray for God’s guidance and blessing for 2027.',
+    },
     image: '/images/prayer.jpg',
+  },
+  {
+    date: '2027-01-01',
+    title: { zh: '元旦假期安排', en: 'New Year’s Day Schedule' },
+    body: {
+      zh: '教会办公室1月1日休息。青少年与儿童周五聚会暂停一次，1月8日恢复。主日午餐12月27日暂停，一月恢复。',
+      en: 'The church office is closed January 1. Friday youth and children’s programs take a break and resume January 8. Sunday lunch is paused December 27 and returns in January.',
+    },
+    image: '/images/contact-hero.jpg',
+  },
+  {
+    date: '2027-01-03',
+    time: { zh: '主日 · 200教室', en: 'Sunday · Room 200' },
+    title: { zh: '英文堂每月午餐庆祝', en: 'English Congregation Monthly Lunch' },
+    body: {
+      zh: '请自备午餐，一同庆祝生日与纪念日！',
+      en: 'Bring your lunch and celebrate birthdays and anniversaries with us!',
+    },
+    image: '/images/groups-hero.jpg',
+  },
+  {
+    date: '2027-01-07',
+    time: { zh: '周四 上午 10:00–下午 1:00', en: 'Thursday 10:00 AM–1:00 PM' },
+    title: { zh: '青松团契 · 健康讲座', en: 'Seniors Fellowship: Health Talk' },
+    body: {
+      zh: '讲座主题「人为什么会生病，能预防吗？」欢迎长辈们来参加。',
+      en: '“Why do people get sick, and can it be prevented?” All seniors are welcome.',
+    },
+    image: '/images/family.jpg',
+  },
+  {
+    date: '2027-01-07',
+    openEnded: true,
+    time: { zh: '每周四 上午 9:00–中午 12:00 · 1月7日开始', en: 'Thursdays 9 AM–12 PM · starts January 7' },
+    title: { zh: 'Mother’s Day Out 幼儿课程', en: 'Mother’s Day Out' },
+    body: {
+      zh: '欢迎2–4岁幼童报名，教会与社区家庭均可参加。费用与报名详情请洽儿童主任黄丽丝。',
+      en: 'For ages 2–4, open to church and community families. Contact Children’s Director Lie Sie Oei for fees and registration.',
+    },
+    image: '/images/kids.jpg',
+    link: 'mailto:liesie@nhcclife.org',
+    linkLabel: { zh: '联络黄丽丝', en: 'Email Lie Sie' },
+  },
+  {
+    date: '2027-01-09',
+    time: { zh: '周六 · 教会', en: 'Saturday · at church' },
+    title: { zh: 'Koinonia 英文团契', en: 'Koinonia Fellowship' },
+    body: { zh: '每月两次周六在教会聚会，欢迎大家参加！', en: 'Meets twice monthly on Saturdays at church. All are welcome!' },
+    image: '/images/group.jpg',
+    link: 'mailto:keanseng@nhcclife.org',
+    linkLabel: { zh: '联络李建成', en: 'Email Kean Seng' },
+  },
+  {
+    date: '2027-01-11',
+    openEnded: true,
+    time: { zh: '每周一、三 上午 10:00–中午 12:00 · 1月11日开始', en: 'Mondays & Wednesdays 10 AM–12 PM · starts January 11' },
+    title: { zh: 'ESL 英语课程', en: 'ESL Classes' },
+    body: {
+      zh: '日常生活会话、美国文化与生活常识、公民考试预备，并有免费儿童看顾。详情请洽邓福真姊妹（281-799-7574）或林天娜姊妹（936-703-0039）。',
+      en: 'Everyday conversation, American culture and daily life, and citizenship test prep, with free childcare. Contact Furjen Deng (281-799-7574) or Sister Tina (936-703-0039).',
+    },
+    image: '/images/adults.jpg',
   },
 ];
 
@@ -372,7 +450,6 @@ export const events: ChurchEvent[] = [
 export const weekly: { day: L; time: L; title: L; href: string; image: string }[] = [
   { day: { zh: '主日', en: 'Sunday' }, time: { zh: '上午 9:30', en: '9:30 AM' }, title: { zh: '华语崇拜', en: 'Chinese Worship' }, href: 'attend', image: '/images/worship.jpg' },
   { day: { zh: '主日', en: 'Sunday' }, time: { zh: '上午 11:15', en: '11:15 AM' }, title: { zh: '英语崇拜', en: 'English Worship' }, href: 'attend', image: '/images/worship-2.jpg' },
-  { day: { zh: '周四', en: 'Thursday' }, time: { zh: '上午 10:00', en: '10:00 AM' }, title: { zh: '婚姻与长青聚会', en: 'Marriage & Seniors' }, href: 'marriage-family', image: '/images/family.jpg' },
   { day: { zh: '周五', en: 'Friday' }, time: { zh: '晚上 7:30', en: '7:30 PM' }, title: { zh: '青少年团契', en: 'Youth Fellowship' }, href: 'youth', image: '/images/youth.jpg' },
 ];
 

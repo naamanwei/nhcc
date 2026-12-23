@@ -94,5 +94,6 @@ export const ui = {
   learnMore: { zh: '了解更多', en: 'Learn More' },
   onThisPage: { zh: '本页内容', en: 'On this page' },
   weekly: { zh: '每周聚会', en: 'Every Week' },
+  ongoing: { zh: '进行中', en: 'Ongoing' },
   rights: { zh: '版权所有', en: 'All rights reserved.' },
 } satisfies Record<string, L>;

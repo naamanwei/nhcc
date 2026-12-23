@@ -1,5 +1,6 @@
 ---
-// Dated events first (soonest first; past ones hide themselves in the browser), then the weekly rhythm.
+// Upcoming dated events (soonest first), then ongoing programs, then the weekly rhythm.
+// Past events hide themselves in the browser.
 import { events, weekly } from '../data/church';
 import { ui, t, href, type Lang } from '../i18n';
 
@@ -21,10 +22,10 @@ const cards = [
 const shown = limit ? cards.slice(0, limit + dated.length) : cards;
 ---
 
-<div class="grid grid-3 events" data-events data-limit={limit ?? ''}>
+<div class="grid grid-3 events" data-events data-limit={limit ?? ''} data-ongoing={t(lang, ui.ongoing)}>
   {shown.map((c) =>
     c.kind === 'dated' ? (
-      <article class="ev" data-end={c.e.endDate ?? c.e.date}>
+      <article class="ev" data-start={c.e.date} data-end={c.e.openEnded ? '9999-12-31' : c.e.endDate ?? c.e.date}>
         <div class="ev-img" style={`--img:url('${c.e.image ?? '/images/worship.jpg'}')`}>
           <span class="chip"><b>{fmt(c.e.date).day}</b>{fmt(c.e.date).month}</span>
         </div>
@@ -32,11 +33,15 @@ const shown = limit ? cards.slice(0, limit + dated.length) : cards;
           <h3>{t(lang, c.e.title)}</h3>
           {c.e.time && <p class="ev-time">{t(lang, c.e.time)}</p>}
           {c.e.body && <p>{t(lang, c.e.body)}</p>}
-          {c.e.link && <a class="btn btn-sm btn-outline-dark" href={c.e.link}>{t(lang, ui.learnMore)}</a>}
+          {c.e.link && (
+            <a class="btn btn-sm btn-outline-dark" href={c.e.link} {...(c.e.link.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+              {t(lang, c.e.linkLabel ?? ui.learnMore)}
+            </a>
+          )}
         </div>
       </article>
     ) : (
-      <article class="ev">
+      <article class="ev" data-weekly>
         <div class="ev-img" style={`--img:url('${c.w.image}')`}>
           <span class="chip weekly"><b>{t(lang, c.w.day)}</b>{t(lang, ui.weekly)}</span>
         </div>
@@ -51,12 +56,26 @@ const shown = limit ? cards.slice(0, limit + dated.length) : cards;
 </div>
 
 <script>
-  // Hide dated events that have ended, then keep the grid at its intended length.
-  const today = new Date().toISOString().slice(0, 10);
+  // Dates are compared in Houston time, so an evening event stays up until the day is over there.
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
   document.querySelectorAll<HTMLElement>('[data-events]').forEach((grid) => {
+    const firstWeekly = grid.querySelector('[data-weekly]');
     grid.querySelectorAll<HTMLElement>('[data-end]').forEach((el) => {
-      if ((el.dataset.end || '') < today) el.remove();
+      if ((el.dataset.end || '') < today) {
+        el.remove();
+      } else if ((el.dataset.start || '') < today) {
+        // Already started: say so, and let upcoming events come first.
+        const chip = el.querySelector<HTMLElement>('.chip');
+        const label = chip?.querySelector('b');
+        if (chip && label) {
+          label.textContent = grid.dataset.ongoing || '';
+          chip.replaceChildren(label);
+          chip.classList.add('weekly');
+        }
+        grid.insertBefore(el, firstWeekly);
+      }
     });
+    // Keep the grid at its intended length.
     const limit = Number(grid.dataset.limit);
     if (limit) [...grid.children].slice(limit).forEach((el) => el.remove());
   });

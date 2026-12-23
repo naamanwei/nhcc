@@ -14,6 +14,7 @@ via `.github/workflows/deploy.yml`.
   events, giving, beliefs, history) all live in `src/data/church.ts`. Change a fact there and every
   page that shows it updates.
 - **Upcoming events:** add an entry to `events` in `src/data/church.ts`. Past events hide themselves.
+  For classes that run for weeks, set `endDate`, or `openEnded: true` when no end is announced.
 - **Menu and shared labels:** `src/i18n.ts`.
 - **Photos:** `public/images/`.
 - **Pages:** `src/pages/[lang]/`. Each file builds both the Chinese and English version.
