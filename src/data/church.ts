@@ -528,30 +528,25 @@ export const beliefs: { title: L; body: L }[] = [
 
 export const history: { year: string; text: L }[] = [
   {
+    year: '2003',
+    text: {
+      zh: '张志民和许多青夫妇在春城（Spring）设立了北区的第一个小组。',
+      en: 'A couple started the first small group in North Houston, in Spring.',
+    },
+  },
+  {
     year: '2005',
     text: {
-      zh: '在休斯顿西区中国教会（WHCC）汪永龙夫妇带领下，从 Spring 张志明小组分出部分组员，在赖弟兄夫妇家成立了 The Woodlands 第一个小组。',
+      zh: '在休斯顿西区中国教会（WHCC）汪永龙夫妇带领下，从 Spring 张志民小组分出部分组员，在赖弟兄夫妇家成立了 The Woodlands 第一个小组。',
       en: 'Under the leadership of a couple from West Houston Chinese Church (WHCC), members of a Spring small group started the first small group in The Woodlands.',
     },
   },
   {
-    year: '2006',
-    text: { zh: '相继成立第二、三、四小组。', en: 'Groups two, three and four began.' },
-  },
-  {
-    year: '2008',
-    text: { zh: 'WHCC 长执会确立在北区植堂的异象。', en: 'The WHCC council confirmed the vision to plant a church in North Houston.' },
-  },
-  {
     year: '2009',
     text: {
-      zh: '成立北区领导团队（NLT），联合聚会在 Hopepoint Anglican Church 开始。',
-      en: 'A North Leadership Team formed, and joint worship began at Hopepoint Anglican Church.',
+      zh: '神正式赐下「扩展帐幕、植堂北区」的异象，藉着本地美国教会的扶持，北区团契开始了每月一次的联合敬拜赞美聚会，也同时设立儿童节目来牧养我们的下一代。',
+      en: 'God formally gave us the vision to “enlarge the tent and plant a church in North Houston.” With the support of a local American church, the northern fellowship began a monthly joint worship and praise gathering, and started a children’s program to shepherd our next generation.',
     },
-  },
-  {
-    year: '2010',
-    text: { zh: 'The Woodlands 第五小组及国际家庭小组成立。', en: 'The fifth Woodlands group and the International Family group began.' },
   },
   {
     year: '2011',
@@ -560,8 +555,8 @@ export const history: { year: string; text: L }[] = [
   {
     year: '2012',
     text: {
-      zh: '1月，WHCC 按立祝华达为北区植堂牧师；4月8日，休斯顿北区华人教会正式成立。',
-      en: 'In January WHCC ordained Pastor Chu as church-planting pastor, and on April 8 New Hope Christian Church was officially founded.',
+      zh: '4月1日，在母会休斯顿西区中国教会的差遣和祝福之下，休斯顿北区华人教会（NHCCW）于4月8日（复活节主日）正式成立。',
+      en: 'On April 1, our mother church, West Houston Chinese Church, sent us out with its blessing, and on April 8, Easter Sunday, New Hope Christian Church Woodlands (NHCCW) was officially founded.',
     },
   },
   {
