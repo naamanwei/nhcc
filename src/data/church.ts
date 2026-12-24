@@ -313,6 +313,17 @@ export const smallGroups = {
     when: { zh: '每月两次 周六 在教会', en: 'Twice a month on Saturdays at church' } as L,
     contact: { name: { zh: '李建成', en: 'Kean Seng Lee' } as L, email: 'keanseng@nhcclife.org' },
   },
+  // Online tools for group leaders, shown at the bottom of the Small Groups page.
+  tools: [
+    {
+      title: { zh: '敬拜领袖助手', en: 'Worship Leader Assistant' } as L,
+      body: {
+        zh: '上传 PDF 乐谱或贴上 YouTube 链接，自动整理成 PowerPoint 歌词投影片；也可以按经文、讲道笔记或聚会主题推荐诗歌。',
+        en: 'Upload sheet music PDFs or paste YouTube links to get PowerPoint lyric slides, or find songs that fit a passage, sermon notes or theme.',
+      } as L,
+      url: 'https://worshipleadassistant-production.up.railway.app/',
+    },
+  ],
 };
 
 export const outreach = {

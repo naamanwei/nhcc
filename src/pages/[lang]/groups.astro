@@ -58,6 +58,19 @@ const mail = `mailto:${church.email}?subject=${encodeURIComponent(zh ? '我想�
           </div>
         </div>
       </div>
+
+      <div class="tools">
+        <h2>{zh ? '小组资源' : 'Group Resources'}</h2>
+        {smallGroups.tools.map((tool) => (
+          <div class="card tool">
+            <div>
+              <h3>{t(lang, tool.title)}</h3>
+              <p>{t(lang, tool.body)}</p>
+            </div>
+            <a class="btn" href={tool.url} target="_blank" rel="noopener" aria-label={`${zh ? '打开工具：' : 'Open Tool: '}${t(lang, tool.title)}`}>{zh ? '打开工具' : 'Open Tool'}</a>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 </Base>
@@ -70,5 +83,10 @@ const mail = `mailto:${church.email}?subject=${encodeURIComponent(zh ? '我想�
   .groups em { font-style: normal; font-weight: 400; color: var(--ink-soft); }
   .groups span { color: var(--ink-soft); text-align: right; }
   .join { background: var(--sand); box-shadow: none; }
+  .tools { margin-top: 56px; }
+  .tool { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 20px; background: var(--sand); box-shadow: none; }
+  .tool p { margin-bottom: 0; }
+  .tool .btn { flex-shrink: 0; }
+  @media (max-width: 680px) { .tool { flex-direction: column; align-items: flex-start; } }
   .small { font-size: 0.95rem; color: var(--ink-soft); }
 </style>
